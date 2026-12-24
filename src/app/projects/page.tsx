@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import { projects } from "@/lib/content";
+import { archive, projects } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -28,6 +28,24 @@ export default function ProjectsPage() {
           </article>
         ))}
       </div>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Earlier projects</h2>
+        <ul className="divide-y divide-black/10 dark:divide-white/10">
+          {archive.map((item) => (
+            <li key={item.href} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+              <span className="w-12 shrink-0 font-mono text-xs text-muted">{item.year ?? ""}</span>
+              <div className="space-y-1">
+                <a href={item.href} className="font-medium hover:underline">
+                  {item.name}
+                </a>
+                <p className="text-sm text-muted">{item.description}</p>
+                <p className="font-mono text-xs text-muted">{item.tags.join(" · ")}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

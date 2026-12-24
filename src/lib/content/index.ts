@@ -4,6 +4,7 @@ import skillsRaw from "@/content/skills.json";
 import projectsRaw from "@/content/projects.json";
 import educationRaw from "@/content/education.json";
 import aboutRaw from "@/content/about.json";
+import archiveRaw from "@/content/archive.json";
 
 import {
   siteSchema,
@@ -12,6 +13,7 @@ import {
   projectSchema,
   educationSchema,
   aboutSchema,
+  archiveItemSchema,
 } from "./schema";
 
 /**
@@ -27,3 +29,4 @@ export const skills = skillsSchema.parse(skillsRaw);
 export const projects = projectSchema.array().parse(projectsRaw);
 export const education = educationSchema.parse(educationRaw);
 export const about = aboutSchema.parse(aboutRaw);
+export const archive = archiveItemSchema.array().parse(archiveRaw);

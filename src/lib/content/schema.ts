@@ -61,12 +61,28 @@ export const aboutSchema = z.object({
 
 export const skillsSchema = z.array(z.string());
 
+/** Older and smaller work, listed briefly under "Earlier projects". */
+export const archiveItemSchema = z.object({
+  name: z.string(),
+  description: z.string(),
+  year: z.string().optional(),
+  tags: z.array(z.string()),
+  href: z.string(),
+});
+
 export const siteSchema = z.object({
   name: z.string(),
   fullName: z.string(),
   role: z.string(),
   company: z.string(),
   startDate: z.string(),
+  /** Résumé PDF in /public, e.g. "/resume.pdf". Leave out to hide the download link. */
+  resume: z
+    .object({
+      href: z.string().regex(/^\/[\w.-]+\.pdf$/),
+      updated: z.string(),
+    })
+    .optional(),
   metadata: z.object({
     title: z.string(),
     description: z.string(),

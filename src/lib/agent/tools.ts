@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { about, education, experience, projects, site, skills } from "@/lib/content";
+import { about, archive, education, experience, projects, site, skills } from "@/lib/content";
 
 /**
  * One set of read-only tools, shared by both agent surfaces:
@@ -39,6 +39,7 @@ export const getProfile = defineTool({
     company: site.company,
     bio: about.bio,
     links: about.social,
+    resume: site.resume ?? null,
   }),
 });
 
@@ -53,6 +54,14 @@ export const listProjects = defineTool({
     projects
       .filter((project) => !tag || project.tags.some((t) => normalize(t) === normalize(tag)))
       .map(({ slug, name, description, tags, links }) => ({ slug, name, description, tags, links })),
+});
+
+export const listEarlierProjects = defineTool({
+  name: "list_earlier_projects",
+  title: "List earlier projects",
+  description: `Older and smaller work by ${site.name}: class projects, data visualizations and earlier versions of this site.`,
+  inputSchema: z.object({}),
+  run: () => archive,
 });
 
 export const getProject = defineTool({
@@ -101,6 +110,9 @@ export const searchPortfolio = defineTool({
       projects: projects
         .filter((p) => has(p.name) || has(p.description) || p.tags.some(has))
         .map((p) => ({ slug: p.slug, name: p.name })),
+      earlierProjects: archive
+        .filter((p) => has(p.name) || has(p.description) || p.tags.some(has))
+        .map((p) => ({ name: p.name, href: p.href })),
       experience: experience.flatMap((job) =>
         job.accomplishments.filter(has).map((accomplishment) => ({ company: job.company, accomplishment })),
       ),
@@ -115,6 +127,7 @@ export const portfolioTools = [
   searchPortfolio,
   listProjects,
   getProject,
+  listEarlierProjects,
   getExperience,
   getEducationAndSkills,
 ] as AnyTool[];
