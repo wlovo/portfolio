@@ -1,0 +1,43 @@
+# Portfolio
+
+William Lovo's personal portfolio, built to be read and used by people and by AI agents.
+
+## Agent-ready by design
+
+- **WebMCP:** every page registers typed tools with the visitor's browser agent through `document.modelContext.registerTool` (Chrome origin trial from Chrome 149). Where WebMCP isn't available the site works as usual.
+- **Remote MCP server:** `/api/mcp` serves the same read-only tools over Streamable HTTP, so Claude, Cursor or any MCP client can query the portfolio.
+- **llms.txt:** a Markdown summary of the site for language models, plus JSON-LD `Person` data on every page.
+
+Both agent surfaces share one tool module, [`src/lib/agent/tools.ts`](src/lib/agent/tools.ts), backed by the Zod-validated content in `src/content/`.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, Partial Prefetching, React Compiler), React 19, TypeScript, Tailwind CSS 4, Zod 4, `mcp-handler`, Vitest, Vercel Web Analytics and Speed Insights. Hosted on Vercel's Hobby plan: every page is prerendered, and functions run only for `/api/mcp`.
+
+## Versions live on branches
+
+Each major version of the site is a long-lived branch in this one repository, instead of a new repository per redesign.
+
+| Branch | Purpose |
+| --- | --- |
+| `v4` | The current version. Vercel's production branch and the GitHub default branch. |
+| `v4/<topic>` | Work on the current version, merged into `v4` by pull request. |
+| `v5` | The next redesign, when it starts. Deploys as a preview until launch. |
+
+- Releases within a version are tagged `v4.1.0`, `v4.2.0` and so on.
+- To launch a new version, change Vercel's production branch from `v4` to `v5` and make `v5` the GitHub default branch. Rolling back is the same change in reverse.
+- Older versions stay deployed at their branch preview URLs, which send `X-Robots-Tag: noindex` so only the live version is indexed.
+
+## Develop
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm test
+```
+
+Connect an MCP client to `http://localhost:3000/api/mcp`. To try WebMCP locally, enable `chrome://flags/#enable-webmcp-testing` in Chrome.
+
+Set `NEXT_PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN` in Vercel to a Chrome origin trial token for the production domain to turn WebMCP on for visitors.

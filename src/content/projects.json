@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "portfolio-v4",
+    "name": "Portfolio v4 (this site)",
+    "description": "An agent-ready portfolio. Built with Next.js 16 Cache Components, React 19 and Tailwind CSS 4, it exposes the same typed tools to browser agents through WebMCP and to MCP clients through a remote MCP server.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/wlovo/portfolio"
+      }
+    ],
+    "tags": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "WebMCP",
+      "MCP",
+      "Vercel"
+    ],
+    "image": "/projects/profile-site.png"
+  },
+  {
+    "slug": "dev-env-mcp",
+    "name": "DevEnvMCP",
+    "description": "A Model Context Protocol server written in Go that gives AI assistants unified control over local Docker development environments: containers, services, ports, environment variables and health checks.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/wlovo/dev-env-mcp"
+      }
+    ],
+    "tags": [
+      "Go",
+      "MCP",
+      "Docker",
+      "AI tooling"
+    ]
+  },
+  {
+    "slug": "blog-app",
+    "name": "Blog App",
+    "description": "A full-stack blog application built with React and Express. Showcases the request/response process through a RESTful API and CRUD operations on a modeled MySQL database.",
+    "links": [
+      {
+        "label": "GitHub (React)",
+        "href": "https://github.com/wlovo/blog-app-frontend"
+      },
+      {
+        "label": "GitHub (Node)",
+        "href": "https://github.com/wlovo/blog-app-backend"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "React",
+      "Redux",
+      "Bootstrap",
+      "Sequelize",
+      "Express",
+      "MySQL"
+    ],
+    "image": "/projects/blog-app.png"
+  },
+  {
+    "slug": "credit-card-fraud",
+    "name": "Detecting Credit Card Fraud",
+    "description": "Research paper analyzing modern strategies for detecting credit card fraud and proposing additional strategies to improve detection using machine learning techniques.",
+    "links": [
+      {
+        "label": "JMU Scholarly Commons",
+        "href": "https://commons.lib.jmu.edu/honors202029/86/"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Keras",
+      "TensorFlow",
+      "Machine Learning",
+      "Anomaly Detection",
+      "Data Science"
+    ],
+    "image": "/projects/credit-card-fraud.png"
+  },
+  {
+    "slug": "whats-next",
+    "name": "What's Next?",
+    "description": "Check out my GitHub for more projects and things I'm working on.",
+    "links": [
+      {
+        "label": "My GitHub",
+        "href": "https://github.com/wlovo"
+      }
+    ],
+    "tags": []
+  }
+]

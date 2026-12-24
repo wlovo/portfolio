@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fafaf9;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --accent: #0f766e;
+}
+
+.dark {
+  --background: #0c0a09;
+  --foreground: #e7e5e4;
+  --muted: #a8a29e;
+  --accent: #5eead4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Native cross-document view transitions between pages. */
+@view-transition {
+  navigation: auto;
+}
+
+/* A project card that an agent opened with show_project. */
+:target {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  scroll-margin-top: 6rem;
+}
