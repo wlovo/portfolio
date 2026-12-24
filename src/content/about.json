@@ -1,0 +1,19 @@
+{
+  "image": "/profile-picture.png",
+  "imageAlt": "William Lovo",
+  "bio": [
+    "Hi, I'm William \u2014 a software engineer based in the D.C. metro area. I currently work at Capital One as a Senior Software Engineer. Before that, I spent several years at Amazon Web Services building developer tooling and automation.",
+    "I graduated from James Madison University with a B.S. in Computer Science (Summa Cum Laude) with a focus on machine learning research. My honors thesis explored strategies for detecting credit card fraud.",
+    "Outside of work, I enjoy building side projects, exploring new technologies, and continuously learning. This site is one of those projects. It's built so AI agents can read and use it as easily as people can."
+  ],
+  "social": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/wlovo"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://linkedin.com/in/william-lovo"
+    }
+  ]
+}
