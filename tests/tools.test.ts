@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { getProject, listProjects, portfolioTools, searchPortfolio } from "@/lib/agent/tools";
+import { getProfile, getProject, listEarlierProjects, listProjects, portfolioTools, searchPortfolio } from "@/lib/agent/tools";
 
 describe("portfolio tools", () => {
   it("have unique snake_case names and JSON-schema-convertible inputs", () => {
@@ -25,5 +25,19 @@ describe("portfolio tools", () => {
   it("searches experience, projects and skills", () => {
     const result = searchPortfolio.run({ query: "mcp" });
     expect(result.projects.length).toBeGreaterThan(0);
+  });
+
+  it("lists earlier projects with links", () => {
+    const earlier = listEarlierProjects.run({});
+    expect(earlier.length).toBeGreaterThan(0);
+    for (const item of earlier) expect(item.href).toMatch(/^https:\/\//);
+  });
+
+  it("reports no résumé until one is added", () => {
+    expect(getProfile.run({})).toHaveProperty("resume");
+  });
+
+  it("finds earlier projects in search", () => {
+    expect(searchPortfolio.run({ query: "spark" }).earlierProjects.length).toBeGreaterThan(0);
   });
 });

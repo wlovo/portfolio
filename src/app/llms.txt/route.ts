@@ -1,5 +1,5 @@
 import { portfolioTools } from "@/lib/agent/tools";
-import { about, experience, projects, site, skills } from "@/lib/content";
+import { about, archive, education, experience, projects, site, skills } from "@/lib/content";
 
 /** llms.txt: a plain Markdown summary of the site for language models. Prerendered at build. */
 export function GET() {
@@ -16,9 +16,17 @@ export function GET() {
     "## Projects",
     ...projects.map((p) => `- [${p.name}](${p.links[0]?.href ?? "/projects"}): ${p.description}`),
     "",
+    "## Earlier projects",
+    ...archive.map((p) => `- [${p.name}](${p.href}): ${p.description}`),
+    "",
+    "## Education",
+    `- ${education.degree}, ${education.school} (${education.date})`,
+    `- Research: ${education.research.description}`,
+    "",
     "## Skills",
     skills.join(", "),
     "",
+    ...(site.resume ? [`Résumé (PDF): ${site.resume.href}`, ""] : []),
     "## Agent access",
     "- MCP server (Streamable HTTP, read-only): /api/mcp",
     "- WebMCP tools are registered in supporting browsers on every page.",
