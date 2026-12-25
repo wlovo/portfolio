@@ -56,8 +56,8 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 
 - `v4` is the default branch and Vercel's production branch. Never push to it directly.
 - Work on a short-lived branch named `<type>/<topic>`, such as `feat/blog-page` or `fix/webmcp-detection`, where type is `feat`, `fix`, `docs`, `chore`, `ci`, `test` or `refactor`. Git can't hold `v4/<topic>` branches while a `v4` branch exists.
-- Merge into `v4` by squash pull request once CI (`lint`, `typecheck`, `test`, `build`) passes.
-- `v5` will be the next redesign. Releases are tagged `v4.x.y`.
+- Merge into `v4` by squash pull request once CI passes. Pull request titles follow Conventional Commits (`feat: …`, `fix(webmcp): …`), because the squash commit takes the title and release-please builds the changelog and version from it.
+- `v5` will be the next redesign. Releases are tagged `v4.x.y` by merging the release pull request that release-please keeps open; never tag by hand.
 
 ## Ask the owner first
 
