@@ -10,6 +10,11 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint 8 supports TypeScript below 6.1. Lift this once it
+      # supports newer TypeScript.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     groups:
       next-and-react:
         patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
