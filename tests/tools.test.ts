@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { getProfile, getProject, listEarlierProjects, listProjects, portfolioTools, searchPortfolio } from "@/lib/agent/tools";
+import {
+  getProfile,
+  getProject,
+  listEarlierProjects,
+  listProjects,
+  portfolioTools,
+  searchPortfolio,
+} from "@/lib/agent/tools";
 
 describe("portfolio tools", () => {
   it("have unique snake_case names and JSON-schema-convertible inputs", () => {

@@ -30,7 +30,9 @@ for await (const file of walk(root)) {
 }
 
 if (problems.length > 0) {
-  console.error("Images in public/ still carry metadata. Strip it before committing:\n" + problems.map((p) => `  ${p}`).join("\n"));
+  console.error(
+    "Images in public/ still carry metadata. Strip it before committing:\n" + problems.map((p) => `  ${p}`).join("\n"),
+  );
   process.exit(1);
 }
 console.log("public/ images carry no EXIF or GPS metadata.");

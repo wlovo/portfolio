@@ -71,17 +71,6 @@
       "Helped design 2 single-page applications by attending calls with stakeholders to understand and meet their business needs.",
       "Mentored 2 interns and 1 new employee."
     ],
-    "tags": [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Node.js",
-      "React",
-      "MySQL",
-      "Express",
-      "Next.js",
-      "Redux",
-      "Jest"
-    ]
+    "tags": ["JavaScript", "HTML", "CSS", "Node.js", "React", "MySQL", "Express", "Next.js", "Redux", "Jest"]
   }
 ]

@@ -6,23 +6,24 @@
  * https://developer.chrome.com/docs/ai/webmcp
  */
 
-export type WebMcpToolAnnotations = {
+export interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
   untrustedContentHint?: boolean;
   consequentialHint?: boolean;
-};
+}
 
-export type WebMcpTool = {
+export interface WebMcpTool {
   name: string;
   description: string;
   inputSchema?: Record<string, unknown>;
   annotations?: WebMcpToolAnnotations;
-  execute: (input: Record<string, unknown>, options: { signal: AbortSignal }) => unknown | Promise<unknown>;
-};
+  /** Agents may call a tool with no arguments at all, so `input` can be undefined. */
+  execute: (input: Record<string, unknown> | undefined, options: { signal: AbortSignal }) => unknown;
+}
 
-export type ModelContext = {
-  registerTool: (tool: WebMcpTool, options?: { signal?: AbortSignal }) => Promise<unknown> | unknown;
-};
+export interface ModelContext {
+  registerTool: (tool: WebMcpTool, options?: { signal?: AbortSignal }) => unknown;
+}
 
 /** Returns the page's model context, or null where WebMCP isn't available. */
 export function getModelContext(): ModelContext | null {
@@ -32,7 +33,13 @@ export function getModelContext(): ModelContext | null {
 }
 
 /** A tiny observable log of tool calls, so the Agent panel can show them live. */
-export type ToolCall = { id: number; name: string; input: unknown; at: number; ok: boolean };
+export interface ToolCall {
+  id: number;
+  name: string;
+  input: unknown;
+  at: number;
+  ok: boolean;
+}
 
 type Listener = () => void;
 let calls: ToolCall[] = [];
@@ -40,11 +47,14 @@ let nextId = 1;
 const listeners = new Set<Listener>();
 
 export const toolCallLog = {
-  record(call: Omit<ToolCall, "id" | "at">) {
+  record: (call: Omit<ToolCall, "id" | "at">) => {
     calls = [{ ...call, id: nextId++, at: Date.now() }, ...calls].slice(0, 20);
-    listeners.forEach((listener) => listener());
+    listeners.forEach((listener) => {
+      listener();
+    });
   },
-  subscribe(listener: Listener) {
+  // Arrow functions, so React can call these without binding `this`.
+  subscribe: (listener: Listener) => {
     listeners.add(listener);
     return () => listeners.delete(listener);
   },

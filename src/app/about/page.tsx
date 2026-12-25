@@ -18,7 +18,7 @@ export default function AboutPage() {
             width={640}
             height={640}
             sizes="160px"
-            priority
+            preload
             className="size-40 shrink-0 rounded-full object-cover"
           />
           <div className="space-y-4">

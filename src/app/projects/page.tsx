@@ -11,9 +11,20 @@ export default function ProjectsPage() {
       <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
-          <article id={project.slug} key={project.slug} className="space-y-3 rounded-lg border border-black/10 p-4 dark:border-white/15">
+          <article
+            id={project.slug}
+            key={project.slug}
+            className="space-y-3 rounded-lg border border-black/10 p-4 dark:border-white/15"
+          >
             {project.image && (
-              <Image src={project.image} alt="" width={640} height={360} className="rounded-md" sizes="(min-width: 640px) 360px, 100vw" />
+              <Image
+                src={project.image}
+                alt=""
+                width={640}
+                height={360}
+                className="rounded-md"
+                sizes="(min-width: 640px) 360px, 100vw"
+              />
             )}
             <h2 className="font-medium">{project.name}</h2>
             <p className="text-sm text-muted">{project.description}</p>

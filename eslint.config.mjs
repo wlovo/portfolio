@@ -1,18 +1,40 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
+import tseslint from "typescript-eslint";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
+  // Type-aware rules: catch unsafe `any`, floating promises, unnecessary
+  // conditions and similar bugs that plain syntax rules can't see.
+  ...tseslint.configs.strictTypeChecked,
+  ...tseslint.configs.stylisticTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: {
+      // Template literals with numbers are common and safe in this codebase.
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      // Next.js needs async functions without an `await` in places such as
+      // "use cache" components, next.config `headers()` and MCP tool handlers.
+      "@typescript-eslint/require-await": "off",
+    },
+  },
+  {
+    // Vitest's asymmetric matchers (expect.any, expect.stringContaining) are typed `any`.
+    files: ["tests/**"],
+    rules: { "@typescript-eslint/no-unsafe-assignment": "off" },
+  },
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    ...tseslint.configs.disableTypeChecked,
+  },
+  // Formatting belongs to Prettier; turn off any rule that would fight it.
+  prettier,
+  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"]),
 ]);
 
 export default eslintConfig;

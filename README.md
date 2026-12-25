@@ -16,7 +16,7 @@ Next.js 16 (App Router, Cache Components, Partial Prefetching, React Compiler), 
 
 ## Checks and repository rules
 
-- CI runs on every pull request and every push to a version branch: a scan that fails if any image in `public/` still carries EXIF or GPS metadata, then lint, typecheck, tests and a production build. A second job checks the workflows themselves with [zizmor](https://docs.zizmor.sh).
+- CI runs on every pull request and every push to a version branch: a scan that fails if any image in `public/` still carries EXIF or GPS metadata, then a Prettier format check, type-aware ESLint (typescript-eslint `strictTypeChecked`), typecheck, tests and a production build. A second job checks the workflows themselves with [zizmor](https://docs.zizmor.sh).
 - Actions are pinned to full commit SHAs, and Dependabot proposes npm and Actions updates weekly, a week after each release.
 - [`.github/rulesets/version-branches.json`](.github/rulesets/version-branches.json) protects `v*` branches: changes arrive by squash pull request with both CI jobs passing, and the branches can't be force-pushed or deleted. Import it under Settings → Rules → Rulesets → New ruleset → Import a ruleset.
 
@@ -24,11 +24,11 @@ Next.js 16 (App Router, Cache Components, Partial Prefetching, React Compiler), 
 
 Each major version of the site is a long-lived branch in this one repository, instead of a new repository per redesign.
 
-| Branch | Purpose |
-| --- | --- |
-| `v4` | The current version. Vercel's production branch and the GitHub default branch. |
+| Branch           | Purpose                                                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v4`             | The current version. Vercel's production branch and the GitHub default branch.                                                                                                                |
 | `<type>/<topic>` | Short-lived work on the current version, such as `feat/blog-page` or `fix/webmcp-detection`, merged into `v4` by squash pull request. Git can't hold `v4/<topic>` branches while `v4` exists. |
-| `v5` | The next redesign, when it starts. Deploys as a preview until launch. |
+| `v5`             | The next redesign, when it starts. Deploys as a preview until launch.                                                                                                                         |
 
 - Releases within a version are tagged `v4.1.0`, `v4.2.0` and so on.
 - To launch a new version, change Vercel's production branch from `v4` to `v5` and make `v5` the GitHub default branch. Rolling back is the same change in reverse.
@@ -41,6 +41,7 @@ Coding agents read [`AGENTS.md`](AGENTS.md), which lists the commands, where cod
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run format     # Prettier, with Tailwind class sorting
 npm run lint
 npm run typecheck
 npm test

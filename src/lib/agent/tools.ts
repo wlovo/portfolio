@@ -11,16 +11,16 @@ import { about, archive, education, experience, projects, site, skills } from "@
  * That keeps the two surfaces in step and makes the tools easy to unit test.
  */
 
-export type ToolDefinition<S extends z.ZodObject = z.ZodObject, R = unknown> = {
+export interface ToolDefinition<S extends z.ZodObject = z.ZodObject, R = unknown> {
   name: string;
   title: string;
   description: string;
   inputSchema: S;
   run: (input: z.infer<S>) => R;
-};
+}
 
 /** Any tool, with its input and output types widened, for code that loops over them. */
-export type AnyTool = ToolDefinition<z.ZodObject, unknown>;
+export type AnyTool = ToolDefinition;
 
 function defineTool<S extends z.ZodObject, R>(tool: ToolDefinition<S, R>): ToolDefinition<S, R> {
   return tool;
