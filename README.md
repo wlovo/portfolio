@@ -14,6 +14,10 @@ Both agent surfaces share one tool module, [`src/lib/agent/tools.ts`](src/lib/ag
 
 Next.js 16 (App Router, Cache Components, Partial Prefetching, React Compiler), React 19, TypeScript, Tailwind CSS 4, Zod 4, `mcp-handler`, Vitest, Vercel Web Analytics and Speed Insights. Hosted on Vercel's Hobby plan: every page is prerendered, and functions run only for `/api/mcp`.
 
+## Knowledge base
+
+[`docs/`](docs/index.md) holds the architecture overview, decision records, plans and guides as an [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) bundle, so people and agents can search it by type and tag, follow its links, and see which documents the owner has reviewed. `npm run check:docs` validates it.
+
 ## Checks and repository rules
 
 - CI runs on every pull request and every push to a version branch: a scan that fails if any image in `public/` still carries EXIF or GPS metadata, then a Prettier format check, type-aware ESLint (typescript-eslint `strictTypeChecked`, plus import boundaries), [Knip](https://knip.dev) for unused files, exports and dependencies, typecheck, unit tests with coverage floors and a production build. An `e2e` job runs Playwright against that build: every page in light and dark mode with an axe WCAG 2.1 AA scan, plus WebMCP tool registration with a stubbed agent. A second job checks the workflows themselves with [zizmor](https://docs.zizmor.sh).

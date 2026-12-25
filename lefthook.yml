@@ -11,6 +11,9 @@ pre-commit:
       glob: "*.{js,mjs,cjs,ts,tsx}"
       run: npx eslint --fix {staged_files}
       stage_fixed: true
+    docs:
+      glob: "docs/**"
+      run: npm run check:docs
     image-metadata:
       glob: "public/**"
       run: npm run check:assets
