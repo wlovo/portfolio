@@ -107,7 +107,7 @@ export function WebMcpTools() {
     <details className="group rounded-lg border border-black/10 p-3 text-sm dark:border-white/15">
       <summary className="cursor-pointer font-medium select-none">
         Agent mode{" "}
-        <span className="text-xs font-normal opacity-70">
+        <span className="text-xs font-normal text-muted">
           {supported === null
             ? "checking…"
             : supported
@@ -115,13 +115,13 @@ export function WebMcpTools() {
               : "WebMCP isn't available in this browser"}
         </span>
       </summary>
-      <div className="mt-3 space-y-2 opacity-90">
+      <div className="mt-3 space-y-2">
         <p>
           This site exposes typed tools to AI agents: in the browser through WebMCP, and to any MCP client at{" "}
           <code className="rounded bg-black/5 px-1 dark:bg-white/10">/api/mcp</code>.
         </p>
         {supported === false && (
-          <p className="text-xs opacity-70">
+          <p className="text-xs text-muted">
             WebMCP is a Chrome origin trial. To try it, turn on{" "}
             <code className="rounded bg-black/5 px-1 dark:bg-white/10">chrome://flags/#enable-webmcp-testing</code> and
             relaunch Chrome.
@@ -129,7 +129,7 @@ export function WebMcpTools() {
         )}
         {supported && (
           <ul className="space-y-1 font-mono text-xs" aria-live="polite">
-            {log.length === 0 && <li className="opacity-60">No tool calls yet.</li>}
+            {log.length === 0 && <li className="text-muted">No tool calls yet.</li>}
             {log.map((call) => (
               <li key={call.id}>
                 {call.ok ? "✓" : "✗"} {call.name}({JSON.stringify(call.input)})

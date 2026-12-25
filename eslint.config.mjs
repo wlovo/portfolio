@@ -25,7 +25,7 @@ const eslintConfig = defineConfig([
   },
   {
     // Vitest's asymmetric matchers (expect.any, expect.stringContaining) are typed `any`.
-    files: ["tests/**"],
+    files: ["tests/**", "e2e/**"],
     rules: { "@typescript-eslint/no-unsafe-assignment": "off" },
   },
   {

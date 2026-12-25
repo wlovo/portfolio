@@ -17,7 +17,8 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 - `npm ci` to install. Don't add, remove or upgrade dependencies unless the task asks for it.
 - `npm run dev` for the dev server at http://localhost:3000. The MCP endpoint is http://localhost:3000/api/mcp.
 - While iterating: `npm run lint`, `npm run typecheck`, `npm test`. `npm run format` applies Prettier; CI fails on unformatted files.
-- Before finishing: `npm run format`, then the three checks above. Also run `npm run build` when you change `next.config.ts`, add or move a route, or touch caching, because a page that stops prerendering fails the build.
+- Before finishing: `npm run format`, then the three checks above. CI runs `npm run test:coverage`, which fails below the coverage floors in `vitest.config.mts`; add tests with new logic in `src/lib` or a route.
+- Browser tests: `npm run build && npm run test:e2e` runs Playwright in `e2e/` against a production build: each page, an axe WCAG 2.1 AA scan in light and dark mode, and WebMCP tool registration with a stubbed agent. Install the browser once with `npx playwright install chromium`. Also run `npm run build` when you change `next.config.ts`, add or move a route, or touch caching, because a page that stops prerendering fails the build.
 
 ## Where things go
 
