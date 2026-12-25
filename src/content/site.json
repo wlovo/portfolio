@@ -4,6 +4,10 @@
   "role": "Senior Software Engineer",
   "company": "Capital One",
   "startDate": "2019-06-01",
+  "resume": {
+    "href": "/resume.pdf",
+    "placeholder": true
+  },
   "metadata": {
     "title": "William Lovo - Portfolio",
     "description": "Portfolio of William H. Lovo — a Senior Software Engineer in the D.C. metro area, showcasing professional experience, projects, and education.",

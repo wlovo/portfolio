@@ -26,7 +26,7 @@ export function GET() {
     "## Skills",
     skills.join(", "),
     "",
-    ...(site.resume ? [`Résumé (PDF): ${site.resume.href}`, ""] : []),
+    ...(site.resume && !site.resume.placeholder ? [`Résumé (PDF): ${site.resume.href}`, ""] : []),
     "## Agent access",
     "- MCP server (Streamable HTTP, read-only): /api/mcp",
     "- WebMCP tools are registered in supporting browsers on every page.",

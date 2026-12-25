@@ -76,11 +76,15 @@ export const siteSchema = z.object({
   role: z.string(),
   company: z.string(),
   startDate: z.string(),
-  /** Résumé PDF in /public, e.g. "/resume.pdf". Leave out to hide the download link. */
+  /**
+   * Résumé PDF in /public, e.g. "/resume.pdf". Leave out to hide the download link.
+   * Set `placeholder: true` while the PDF is a stand-in, and `updated` once it's real.
+   */
   resume: z
     .object({
       href: z.string().regex(/^\/[\w.-]+\.pdf$/),
-      updated: z.string(),
+      updated: z.string().optional(),
+      placeholder: z.boolean().optional(),
     })
     .optional(),
   metadata: z.object({

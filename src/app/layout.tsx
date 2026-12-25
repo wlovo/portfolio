@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 
+import { ResumeLink } from "@/components/resume-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WebMcpTools } from "@/components/webmcp-tools";
 import { themeScript } from "@/components/theme";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {item.label}
               </Link>
             ))}
+            <ResumeLink className="text-muted hover:text-foreground" />
             <ThemeToggle />
           </nav>
         </header>

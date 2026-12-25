@@ -33,7 +33,7 @@ describe("portfolio tools", () => {
     for (const item of earlier) expect(item.href).toMatch(/^https:\/\//);
   });
 
-  it("reports no résumé until one is added", () => {
+  it("includes the résumé entry in the profile", () => {
     expect(getProfile.run({})).toHaveProperty("resume");
   });
 
