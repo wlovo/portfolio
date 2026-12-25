@@ -1,0 +1,23 @@
+# Git hooks for fast feedback before CI. Install them with `npx lefthook install`.
+# They can be skipped (`git commit --no-verify`), so CI stays the real gate.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.{js,mjs,cjs,ts,tsx,json,md,css,yml,yaml}"
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.{js,mjs,cjs,ts,tsx}"
+      run: npx eslint --fix {staged_files}
+      stage_fixed: true
+    image-metadata:
+      glob: "public/**"
+      run: npm run check:assets
+
+pre-push:
+  commands:
+    typecheck:
+      run: npm run typecheck
+    test:
+      run: npm test
