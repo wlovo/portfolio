@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   title: { default: site.metadata.title, template: `%s · ${site.name}` },
   description: site.metadata.description,
   keywords: site.metadata.keywords,
-  // Chrome's WebMCP origin trial token, registered for the production origin.
-  other: process.env.NEXT_PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN
-    ? { "origin-trial": process.env.NEXT_PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN }
-    : undefined,
 };
 
 const personJsonLd = {

@@ -105,6 +105,13 @@ export function WebMcpTools() {
           This site exposes typed tools to AI agents: in the browser through WebMCP, and to any MCP client at{" "}
           <code className="rounded bg-black/5 px-1 dark:bg-white/10">/api/mcp</code>.
         </p>
+        {supported === false && (
+          <p className="text-xs opacity-70">
+            WebMCP is a Chrome origin trial. To try it, turn on{" "}
+            <code className="rounded bg-black/5 px-1 dark:bg-white/10">chrome://flags/#enable-webmcp-testing</code> and
+            relaunch Chrome.
+          </p>
+        )}
         {supported && (
           <ul className="space-y-1 font-mono text-xs" aria-live="polite">
             {log.length === 0 && <li className="opacity-60">No tool calls yet.</li>}

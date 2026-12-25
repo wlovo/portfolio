@@ -1,0 +1,13 @@
+/**
+ * Chrome enables an origin trial from an `Origin-Trial` response header or a
+ * `<meta http-equiv="origin-trial">` tag. Next's `metadata.other` renders
+ * `<meta name=...>`, which Chrome ignores, so the token goes in a header.
+ *
+ * WEBMCP_ORIGIN_TRIAL_TOKEN may hold several tokens separated by commas or
+ * whitespace (one per origin, e.g. the Vercel project domain and a custom one).
+ * Chrome ignores tokens issued for other origins.
+ */
+export function originTrialHeaders(value: string | undefined): { key: string; value: string }[] {
+  const tokens = (value ?? "").split(/[\s,]+/).filter(Boolean);
+  return tokens.map((token) => ({ key: "Origin-Trial", value: token }));
+}

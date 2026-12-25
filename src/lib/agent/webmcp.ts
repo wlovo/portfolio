@@ -1,7 +1,8 @@
 /**
  * Minimal typings for WebMCP (W3C Web Machine Learning CG draft).
- * Chrome exposes it as `document.modelContext` (origin trial from Chrome 149;
- * the older `navigator.modelContext` was removed in Chrome 152).
+ * Chrome exposes it as `document.modelContext` (origin trial Chrome 149-162,
+ * or chrome://flags/#enable-webmcp-testing; the older `navigator.modelContext`
+ * was removed in Chrome 152). Without a valid token or the flag it's undefined.
  * https://developer.chrome.com/docs/ai/webmcp
  */
 
