@@ -21,7 +21,7 @@ Each major version of the site is a long-lived branch in this one repository, in
 | Branch | Purpose |
 | --- | --- |
 | `v4` | The current version. Vercel's production branch and the GitHub default branch. |
-| `v4/<topic>` | Work on the current version, merged into `v4` by pull request. |
+| `<type>/<topic>` | Short-lived work on the current version, such as `feat/blog-page` or `fix/webmcp-detection`, merged into `v4` by squash pull request. Git can't hold `v4/<topic>` branches while `v4` exists. |
 | `v5` | The next redesign, when it starts. Deploys as a preview until launch. |
 
 - Releases within a version are tagged `v4.1.0`, `v4.2.0` and so on.
@@ -29,6 +29,8 @@ Each major version of the site is a long-lived branch in this one repository, in
 - Older versions stay deployed at their branch preview URLs, which send `X-Robots-Tag: noindex` so only the live version is indexed.
 
 ## Develop
+
+Coding agents read [`AGENTS.md`](AGENTS.md), which lists the commands, where code and content go, and what needs the owner's approval. `CLAUDE.md` imports it for Claude Code.
 
 ```bash
 npm install
