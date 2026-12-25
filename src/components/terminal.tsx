@@ -25,11 +25,15 @@ export function Terminal({ children }: { children: ReactNode }) {
         {[...calls].reverse().map((call) => (
           <p key={call.id}>
             <span className="text-accent">agent</span> <span className="text-muted">→</span> {call.name}(
-            {JSON.stringify(call.input ?? {})}) <span className={call.ok ? "text-green-600 dark:text-green-400" : "text-red-500"}>{call.ok ? "ok" : "error"}</span>
+            {JSON.stringify(call.input ?? {})}){" "}
+            <span className={call.ok ? "text-green-600 dark:text-green-400" : "text-red-500"}>
+              {call.ok ? "ok" : "error"}
+            </span>
           </p>
         ))}
         <p>
-          <span className="text-accent">$</span> <span className="inline-block h-4 w-2 animate-pulse bg-current align-middle" />
+          <span className="text-accent">$</span>{" "}
+          <span className="inline-block h-4 w-2 animate-pulse bg-current align-middle" />
         </p>
       </div>
     </div>

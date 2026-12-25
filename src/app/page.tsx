@@ -41,7 +41,10 @@ export default function Home() {
             {job.tags.length > 0 && (
               <ul className="flex flex-wrap gap-1.5 pt-1" aria-label={`Technologies used at ${job.company}`}>
                 {job.tags.map((tag) => (
-                  <li key={tag} className="rounded bg-black/5 px-2 py-0.5 font-mono text-xs text-muted dark:bg-white/10">
+                  <li
+                    key={tag}
+                    className="rounded bg-black/5 px-2 py-0.5 font-mono text-xs text-muted dark:bg-white/10"
+                  >
                     {tag}
                   </li>
                 ))}

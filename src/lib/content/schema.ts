@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * Zod schemas for the site's content. These are the single source of truth:
  * the typed loader in `./index.ts` validates the raw JSON against them, and the
- * domain types in `@/types` are inferred from them via `z.infer`.
+ * content types are inferred from them via `z.infer`.
  *
  * Edit content in `src/content/*.json` — these schemas only describe its shape.
  * String fields are kept permissive (plain `z.string()` for hrefs/paths) so

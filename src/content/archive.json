@@ -3,75 +3,46 @@
     "name": "Spark metrics engine",
     "description": "Batch and streaming metrics engine on Apache Spark, with a streaming word count and a recommendation model built with Spark MLlib.",
     "year": "2018",
-    "tags": [
-      "Scala",
-      "Apache Spark",
-      "Spark Streaming",
-      "MLlib"
-    ],
+    "tags": ["Scala", "Apache Spark", "Spark Streaming", "MLlib"],
     "href": "https://github.com/wlovo/ScalaSpark"
   },
   {
     "name": "RSA in Scala",
     "description": "The RSA steps from scratch: gcd, extended Euclid, key generation, encryption and decryption, with tests.",
     "year": "2018",
-    "tags": [
-      "Scala",
-      "Cryptography"
-    ],
+    "tags": ["Scala", "Cryptography"],
     "href": "https://github.com/wlovo/ScalaRSA"
   },
   {
     "name": "Bitcoin network analysis",
     "description": "Graph analysis of a Bitcoin peer network, mapping nodes to locations with GeoIP.",
     "year": "2018",
-    "tags": [
-      "Python",
-      "NetworkX",
-      "Matplotlib"
-    ],
+    "tags": ["Python", "NetworkX", "Matplotlib"],
     "href": "https://github.com/wlovo/P3_BitcoinNetwork"
   },
   {
     "name": "Shiny map and stats",
     "description": "Interactive maps and charts of industry sector data from 2011 to 2018, built with R and Shiny.",
     "year": "2020",
-    "tags": [
-      "R",
-      "Shiny",
-      "Data visualization"
-    ],
+    "tags": ["R", "Shiny", "Data visualization"],
     "href": "https://github.com/wlovo/shiny-map-and-stats"
   },
   {
     "name": "Portfolio, React version",
     "description": "An earlier version of this site, built with React, Bootstrap and Sass and hosted on GitHub Pages.",
-    "tags": [
-      "TypeScript",
-      "React",
-      "Bootstrap",
-      "Sass"
-    ],
+    "tags": ["TypeScript", "React", "Bootstrap", "Sass"],
     "href": "https://github.com/wlovo/wlovo.github.io"
   },
   {
     "name": "Portfolio, Angular version",
     "description": "An earlier version of this site, built with Angular 18, Tailwind CSS and daisyUI.",
-    "tags": [
-      "TypeScript",
-      "Angular",
-      "Tailwind CSS"
-    ],
+    "tags": ["TypeScript", "Angular", "Tailwind CSS"],
     "href": "https://github.com/wlovo/profile-site-2.0"
   },
   {
     "name": "Portfolio, Next.js version",
     "description": "The previous version of this site, built with Next.js 16, shadcn/ui and a Zod-validated content layer.",
-    "tags": [
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS"
-    ],
+    "tags": ["TypeScript", "Next.js", "Tailwind CSS"],
     "href": "https://github.com/wlovo/profile-site-3.0"
   }
 ]
