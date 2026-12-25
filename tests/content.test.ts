@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+
+import { about, archive, education, experience, projects, site, skills } from "@/lib/content";
+
+describe("content", () => {
+  it("loads every content file through its schema", () => {
+    expect(site.fullName).toBeTruthy();
+    expect(about.bio.length).toBeGreaterThan(0);
+    expect(experience.length).toBeGreaterThan(0);
+    expect(projects.length).toBeGreaterThan(0);
+    expect(archive.length).toBeGreaterThan(0);
+    expect(education.school).toBeTruthy();
+    expect(skills.length).toBeGreaterThan(0);
+  });
+
+  it("gives every project a unique slug", () => {
+    const slugs = projects.map((project) => project.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("uses https for every outside link", () => {
+    const links = [
+      ...about.social.map((link) => link.href),
+      ...projects.flatMap((project) => project.links.map((link) => link.href)),
+      ...education.research.links.map((link) => link.href),
+      ...archive.map((item) => item.href),
+    ];
+    for (const href of links.filter((h) => !h.startsWith("/"))) expect(href).toMatch(/^https:\/\//);
+  });
+
+  it("points images at files under public/", () => {
+    const images = [about.image, ...projects.flatMap((project) => (project.image ? [project.image] : []))];
+    for (const image of images) expect(image).toMatch(/^\/[\w/.-]+\.(png|webp|jpe?g|avif)$/);
+  });
+});

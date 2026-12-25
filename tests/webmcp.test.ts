@@ -1,0 +1,40 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { getModelContext, toolCallLog } from "@/lib/agent/webmcp";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("getModelContext", () => {
+  it("returns null outside a browser", () => {
+    expect(getModelContext()).toBeNull();
+  });
+
+  it("returns null when the browser has no WebMCP", () => {
+    vi.stubGlobal("document", {});
+    expect(getModelContext()).toBeNull();
+  });
+
+  it("returns document.modelContext when it can register tools", () => {
+    const modelContext = { registerTool: vi.fn() };
+    vi.stubGlobal("document", { modelContext });
+    expect(getModelContext()).toBe(modelContext);
+  });
+});
+
+describe("toolCallLog", () => {
+  it("records calls newest first, keeps 20 and notifies subscribers", () => {
+    const listener = vi.fn();
+    const unsubscribe = toolCallLog.subscribe(listener);
+    for (let i = 0; i < 25; i++) toolCallLog.record({ name: `tool_${i}`, input: {}, ok: true });
+    const calls = toolCallLog.snapshot();
+    expect(calls).toHaveLength(20);
+    expect(calls[0]?.name).toBe("tool_24");
+    expect(listener).toHaveBeenCalledTimes(25);
+    unsubscribe();
+    toolCallLog.record({ name: "after", input: {}, ok: true });
+    expect(listener).toHaveBeenCalledTimes(25);
+    expect(toolCallLog.serverSnapshot()).toEqual([]);
+  });
+});

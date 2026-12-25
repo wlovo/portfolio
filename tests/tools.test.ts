@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import {
+  getEducationAndSkills,
+  getExperience,
   getProfile,
   getProject,
   listEarlierProjects,
@@ -46,5 +48,16 @@ describe("portfolio tools", () => {
 
   it("finds earlier projects in search", () => {
     expect(searchPortfolio.run({ query: "spark" }).earlierProjects.length).toBeGreaterThan(0);
+  });
+
+  it("returns one project by slug", () => {
+    expect(getProject.run({ slug: "dev-env-mcp" })).toHaveProperty("slug", "dev-env-mcp");
+  });
+
+  it("returns experience, education and skills", () => {
+    expect(getExperience.run({}).length).toBeGreaterThan(0);
+    const { education, skills } = getEducationAndSkills.run({});
+    expect(education.school).toBeTruthy();
+    expect(skills.length).toBeGreaterThan(0);
   });
 });
