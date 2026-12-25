@@ -38,7 +38,11 @@ const nav = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
@@ -62,8 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="space-y-4 text-sm text-muted">
           <WebMcpTools />
           <p>
-            For agents: <a className="underline" href="/llms.txt">llms.txt</a> ·{" "}
-            <code>/api/mcp</code> (MCP, Streamable HTTP)
+            For agents:{" "}
+            <a className="underline" href="/llms.txt">
+              llms.txt
+            </a>{" "}
+            · <code>/api/mcp</code> (MCP, Streamable HTTP)
           </p>
         </footer>
         <Analytics />

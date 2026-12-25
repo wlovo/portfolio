@@ -7,10 +7,10 @@ export function experienceDuration(start: string, now: Date = new Date()): strin
   // Parse the components into a *local* date. `new Date("2019-06-01")` would parse
   // as UTC midnight and shift a day (and thus a month) in negative-offset zones;
   // moment parsed ISO dates as local, so we match that to keep the count stable.
-  const [year, month, day] = start.split("-").map(Number);
+  const [year = NaN, month = NaN, day = NaN] = start.split("-").map(Number);
+  if ([year, month, day].some(Number.isNaN)) throw new Error(`Expected an ISO date like 2019-06-01, got "${start}"`);
   const startDate = new Date(year, month - 1, day);
-  let months =
-    (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+  let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
   if (now.getDate() < startDate.getDate()) {
     months -= 1;
   }
