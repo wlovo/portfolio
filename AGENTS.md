@@ -30,6 +30,16 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 - **`src/app/llms.txt/route.ts`** summarizes the content for language models. Update it when you add a content type.
 - **Origin trial:** `src/lib/agent/origin-trial.ts` turns `WEBMCP_ORIGIN_TRIAL_TOKEN` into `Origin-Trial` response headers in `next.config.ts`. The token lives in Vercel environment variables, never in the repository.
 
+## Knowledge base
+
+`docs/` is an Open Knowledge Format (OKF) v0.3 bundle. Start at `docs/index.md`.
+
+- **Decisions** in `docs/decisions/` with `x-adr-status: accepted` bind changes to this repo. If a task conflicts with one, stop and propose a change to that decision instead of working around it. `proposed` decisions are context; `superseded` ones are history.
+- When a change makes or reverses a lasting choice (a dependency, a boundary, a workflow), add or update a decision record in the same pull request.
+- For work that spans several pull requests, write an execution plan in `docs/plans/` as `docs/plans/exec-plans.md` describes, and keep its Progress and Decision log current.
+- Every document needs frontmatter with `type`, `title`, `description` and `status`. Set `generated: { by: "agent:<your tool>", at: "<now>" }` when you write or substantially change one, and leave `verified` to the owner. List it in its directory's `index.md` and add a dated line to `docs/log.md`.
+- `npm run check:docs` validates the bundle; CI and the pre-commit hook run it.
+
 ## Constraints
 
 - Every page is prerendered and `/api/mcp` is the only function. Keep it that way to stay inside the Hobby plan; ask before adding a dynamic route, a database or a paid service.
