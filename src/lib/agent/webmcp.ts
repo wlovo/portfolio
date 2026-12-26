@@ -6,7 +6,7 @@
  * https://developer.chrome.com/docs/ai/webmcp
  */
 
-export interface WebMcpToolAnnotations {
+interface WebMcpToolAnnotations {
   readOnlyHint?: boolean;
   untrustedContentHint?: boolean;
   consequentialHint?: boolean;

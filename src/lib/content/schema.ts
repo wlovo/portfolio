@@ -10,12 +10,12 @@ import { z } from "zod";
  * relative URLs and image paths validate without friction.
  */
 
-export const linkSchema = z.object({
+const linkSchema = z.object({
   label: z.string(),
   href: z.string(),
 });
 
-export const infoItemSchema = z.object({
+const infoItemSchema = z.object({
   label: z.string(),
   value: z.string(),
 });

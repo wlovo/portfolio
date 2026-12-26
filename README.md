@@ -16,7 +16,7 @@ Next.js 16 (App Router, Cache Components, Partial Prefetching, React Compiler), 
 
 ## Checks and repository rules
 
-- CI runs on every pull request and every push to a version branch: a scan that fails if any image in `public/` still carries EXIF or GPS metadata, then a Prettier format check, type-aware ESLint (typescript-eslint `strictTypeChecked`), typecheck, unit tests with coverage floors and a production build. An `e2e` job runs Playwright against that build: every page in light and dark mode with an axe WCAG 2.1 AA scan, plus WebMCP tool registration with a stubbed agent. A second job checks the workflows themselves with [zizmor](https://docs.zizmor.sh).
+- CI runs on every pull request and every push to a version branch: a scan that fails if any image in `public/` still carries EXIF or GPS metadata, then a Prettier format check, type-aware ESLint (typescript-eslint `strictTypeChecked`, plus import boundaries), [Knip](https://knip.dev) for unused files, exports and dependencies, typecheck, unit tests with coverage floors and a production build. An `e2e` job runs Playwright against that build: every page in light and dark mode with an axe WCAG 2.1 AA scan, plus WebMCP tool registration with a stubbed agent. A second job checks the workflows themselves with [zizmor](https://docs.zizmor.sh).
 - Actions are pinned to full commit SHAs, and Dependabot proposes npm and Actions updates weekly, a week after each release.
 - [`.github/rulesets/version-branches.json`](.github/rulesets/version-branches.json) protects `v*` branches: changes arrive by squash pull request with every CI job passing, and the branches can't be force-pushed or deleted. Import it under Settings → Rules → Rulesets → New ruleset → Import a ruleset.
 

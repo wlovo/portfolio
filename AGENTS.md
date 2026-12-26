@@ -23,7 +23,8 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 
 ## Where things go
 
-- **Content** lives only in `src/content/*.json`. Edit text there, never in components. Shapes are Zod schemas in `src/lib/content/schema.ts`; change the schema with the JSON. Only `src/lib/content/index.ts` imports the JSON files.
+- **Content** lives only in `src/content/*.json`. Edit text there, never in components. Shapes are Zod schemas in `src/lib/content/schema.ts`; change the schema with the JSON. Only `src/lib/content/index.ts` imports the JSON files, and lint enforces it. `src/lib` never imports `src/components` or `src/app`.
+- `npm run knip` fails on unused files, exports and dependencies; delete what it finds rather than ignoring it.
 - **Agent tools** live only in `src/lib/agent/tools.ts`. Both the remote MCP server (`src/app/api/mcp/route.ts`) and WebMCP in the browser (`src/components/webmcp-tools.tsx`) register that one list, so add or change a tool there, never in one surface alone. Tools are read-only and pure: they read the content layer and return JSON. Cover each tool in `tests/tools.test.ts`.
 - **Browser-only WebMCP tools** (navigation, theme) stay in `src/components/webmcp-tools.tsx`, because they need the router or the DOM.
 - **`src/app/llms.txt/route.ts`** summarizes the content for language models. Update it when you add a content type.

@@ -4,6 +4,17 @@ import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import tseslint from "typescript-eslint";
 
+// Architecture boundaries (see docs/decisions): content JSON is read only through
+// the validating loader, and shared logic in src/lib never imports UI or routes.
+const contentImports = {
+  group: ["@/content/*", "**/content/*.json"],
+  message: "Import content from @/lib/content, which validates it.",
+};
+const uiImports = {
+  group: ["@/components/*", "@/app/*"],
+  message: "src/lib is shared logic: it must not import components or routes.",
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -27,6 +38,20 @@ const eslintConfig = defineConfig([
     // Vitest's asymmetric matchers (expect.any, expect.stringContaining) are typed `any`.
     files: ["tests/**", "e2e/**"],
     rules: { "@typescript-eslint/no-unsafe-assignment": "off" },
+  },
+  {
+    files: ["**/*.{ts,tsx}"],
+    ignores: ["src/lib/content/index.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [contentImports] }] },
+  },
+  {
+    files: ["src/lib/**/*.ts"],
+    ignores: ["src/lib/content/index.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [contentImports, uiImports] }] },
+  },
+  {
+    files: ["src/lib/content/index.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [uiImports] }] },
   },
   {
     files: ["**/*.{js,mjs,cjs}"],
