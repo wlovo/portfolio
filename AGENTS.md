@@ -15,6 +15,7 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 ## Commands
 
 - `npm ci` to install. Don't add, remove or upgrade dependencies unless the task asks for it.
+- Git hooks (Lefthook, `lefthook.yml`) format and lint staged files on commit, and run typecheck and tests on push. Claude Code also formats each file it edits through `.claude/settings.json`. Don't skip hooks with `--no-verify`.
 - `npm run dev` for the dev server at http://localhost:3000. The MCP endpoint is http://localhost:3000/api/mcp.
 - While iterating: `npm run lint`, `npm run typecheck`, `npm test`. `npm run format` applies Prettier; CI fails on unformatted files.
 - Before finishing: `npm run format`, then the three checks above. CI runs `npm run test:coverage`, which fails below the coverage floors in `vitest.config.mts`; add tests with new logic in `src/lib` or a route.

@@ -36,6 +36,8 @@ Each major version of the site is a long-lived branch in this one repository, in
 
 ## Develop
 
+Git hooks from [Lefthook](https://lefthook.dev) format and lint staged files on commit and run typecheck and tests on push. `npm install` sets them up; `npx lefthook install` does it again.
+
 Coding agents read [`AGENTS.md`](AGENTS.md), which lists the commands, where code and content go, and what needs the owner's approval. `CLAUDE.md` imports it for Claude Code.
 
 ```bash
