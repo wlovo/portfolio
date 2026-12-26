@@ -22,7 +22,7 @@ Visitors to wlovo.vercel.app see the v4 site, with WebMCP working in Chrome, and
 
 1. Replace the placeholder résumé in `public/resume.pdf` and drop `resume.placeholder` in `site.json`.
 2. Register the production origin for Chrome's WebMCP origin trial and set `WEBMCP_ORIGIN_TRIAL_TOKEN` in Vercel; see [the origin trial decision](../decisions/0006-origin-trial-token-as-header.md).
-3. Move the `wlovo.vercel.app` alias to the v4 project, then tag `v4.0.0` (or let the release workflow cut it).
+3. Move the `wlovo.vercel.app` alias to the v4 project, then merge the release pull request, which tags `v4.0.0`. Afterwards remove `release-as` from `release-please-config.json` so later releases follow the commits.
 4. Archive or redirect the 3.0 site.
 
 ## Validation

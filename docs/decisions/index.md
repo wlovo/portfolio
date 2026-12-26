@@ -7,3 +7,4 @@
 - [Configure Vercel without vercel.ts for now](0005-no-vercel-config-package.md) - Don't add @vercel/config or vercel.json until the project needs settings beyond next.config.ts.
 - [Send the WebMCP origin trial token as a header](0006-origin-trial-token-as-header.md) - Chrome's WebMCP origin trial token goes in an Origin-Trial response header set in next.config.ts, read from WEBMCP_ORIGIN_TRIAL_TOKEN.
 - [Gate every change on formatting, types, tests and accessibility](0007-quality-gates.md) - Version branches accept changes only through pull requests that pass Prettier, type-aware ESLint, typecheck, coverage floors, a build, Playwright with axe, and a workflow scan.
+- [Cut releases from Conventional Commits with release-please](0008-releases-from-conventional-commits.md) - Pull request titles follow Conventional Commits, and release-please turns the squash commits on v4 into version bumps, a changelog and v4.x.y tags.

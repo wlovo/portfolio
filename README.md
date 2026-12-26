@@ -34,7 +34,7 @@ Each major version of the site is a long-lived branch in this one repository, in
 | `<type>/<topic>` | Short-lived work on the current version, such as `feat/blog-page` or `fix/webmcp-detection`, merged into `v4` by squash pull request. Git can't hold `v4/<topic>` branches while `v4` exists. |
 | `v5`             | The next redesign, when it starts. Deploys as a preview until launch.                                                                                                                         |
 
-- Releases within a version are tagged `v4.1.0`, `v4.2.0` and so on.
+- Releases within a version are tagged `v4.1.0`, `v4.2.0` and so on. [release-please](https://github.com/googleapis/release-please) keeps a release pull request open on `v4`; merging it bumps the version, updates `CHANGELOG.md` and tags the release. Pull request titles follow [Conventional Commits](https://www.conventionalcommits.org) so it can tell features from fixes.
 - To launch a new version, change Vercel's production branch from `v4` to `v5` and make `v5` the GitHub default branch. Rolling back is the same change in reverse.
 - Older versions stay deployed at their branch preview URLs, which send `X-Robots-Tag: noindex` so only the live version is indexed.
 
