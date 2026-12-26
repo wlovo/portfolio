@@ -52,3 +52,7 @@ npm run build && npm run test:e2e   # Playwright; needs `npx playwright install 
 Connect an MCP client to `http://localhost:3000/api/mcp`. To try WebMCP locally, enable `chrome://flags/#enable-webmcp-testing` in Chrome.
 
 To turn WebMCP on for visitors, register the production origin (for example `https://wlovo.vercel.app`) for Chrome's WebMCP origin trial and set `WEBMCP_ORIGIN_TRIAL_TOKEN` in Vercel (Production), then redeploy. The site sends it as an `Origin-Trial` response header. Several tokens can be separated by commas. The trial runs through Chrome 162.
+
+## License
+
+The source code is under the [MIT License](LICENSE). The personal content in `src/content/`, the images in `public/` and the résumé are copyright William H. Lovo, all rights reserved. Report security issues as described in [SECURITY.md](SECURITY.md).
