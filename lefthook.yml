@@ -9,6 +9,7 @@ pre-commit:
       stage_fixed: true
     lint:
       glob: "*.{js,mjs,cjs,ts,tsx}"
+      exclude: [".claude/skills/**"]
       run: npx eslint --fix {staged_files}
       stage_fixed: true
     docs:
