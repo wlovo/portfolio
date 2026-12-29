@@ -30,7 +30,7 @@ export default function Home() {
             <h3 className="font-medium">
               {job.title} · {job.company}
             </h3>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted-foreground">
               {job.location} · {job.date}
             </p>
             <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -43,7 +43,7 @@ export default function Home() {
                 {job.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded bg-black/5 px-2 py-0.5 font-mono text-xs text-muted dark:bg-white/10"
+                    className="rounded bg-black/5 px-2 py-0.5 font-mono text-xs text-muted-foreground dark:bg-white/10"
                   >
                     {tag}
                   </li>

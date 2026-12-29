@@ -18,13 +18,13 @@ export function Terminal({ children }: { children: ReactNode }) {
         <span className="size-3 rounded-full bg-red-500" />
         <span className="size-3 rounded-full bg-yellow-500" />
         <span className="size-3 rounded-full bg-green-500" />
-        <span className="ml-3 text-xs text-muted">wlovo — zsh</span>
+        <span className="ml-3 text-xs text-muted-foreground">wlovo — zsh</span>
       </div>
       <div className="space-y-1 p-4" aria-live="polite">
         {children}
         {[...calls].reverse().map((call) => (
           <p key={call.id}>
-            <span className="text-accent">agent</span> <span className="text-muted">→</span> {call.name}(
+            <span className="text-primary">agent</span> <span className="text-muted-foreground">→</span> {call.name}(
             {JSON.stringify(call.input ?? {})}){" "}
             <span className={call.ok ? "text-green-600 dark:text-green-400" : "text-red-500"}>
               {call.ok ? "ok" : "error"}
@@ -32,7 +32,7 @@ export function Terminal({ children }: { children: ReactNode }) {
           </p>
         ))}
         <p>
-          <span className="text-accent">$</span>{" "}
+          <span className="text-primary">$</span>{" "}
           <span className="inline-block h-4 w-2 animate-pulse bg-current align-middle" />
         </p>
       </div>
@@ -45,9 +45,9 @@ export function Command({ command, children }: { command: string; children: Reac
   return (
     <>
       <p>
-        <span className="text-accent">$</span> {command}
+        <span className="text-primary">$</span> {command}
       </p>
-      <p className="pb-1 text-muted">{children}</p>
+      <p className="pb-1 text-muted-foreground">{children}</p>
     </>
   );
 }

@@ -27,7 +27,7 @@ export default function AboutPage() {
             ))}
             <p className="flex flex-wrap gap-4 text-sm">
               {about.social.map((link) => (
-                <a key={link.href} href={link.href} className="text-accent underline">
+                <a key={link.href} href={link.href} className="text-primary underline">
                   {link.label}
                 </a>
               ))}
@@ -42,7 +42,7 @@ export default function AboutPage() {
         <p className="font-medium">
           {education.degree} · {education.school}
         </p>
-        <p className="text-sm text-muted">
+        <p className="text-sm text-muted-foreground">
           {education.location} · {education.date} · GPA {education.gpa}
         </p>
         <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -68,7 +68,7 @@ export default function AboutPage() {
         <p className="text-sm">{education.research.description}</p>
         <p className="flex gap-4 text-sm">
           {education.research.links.map((link) => (
-            <a key={link.href} href={link.href} className="text-accent underline">
+            <a key={link.href} href={link.href} className="text-primary underline">
               {link.label}
             </a>
           ))}

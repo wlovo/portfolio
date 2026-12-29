@@ -1,18 +1,23 @@
 "use client";
 
+import { MoonIcon, SunIcon } from "lucide-react";
+
 import { setTheme } from "@/components/theme";
+import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="icon-sm"
       aria-label="Toggle dark mode"
-      className="rounded px-2 py-1 text-muted hover:text-foreground"
+      className="text-muted-foreground"
       onClick={() => {
         setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
       }}
     >
-      ◐
-    </button>
+      <SunIcon className="hidden dark:block" />
+      <MoonIcon className="dark:hidden" />
+    </Button>
   );
 }

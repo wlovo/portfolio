@@ -54,16 +54,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <nav className="flex items-center gap-5 text-sm">
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} className="text-muted hover:text-foreground">
+              <Link key={item.href} href={item.href} className="text-muted-foreground hover:text-foreground">
                 {item.label}
               </Link>
             ))}
-            <ResumeLink className="text-muted hover:text-foreground" />
+            <ResumeLink className="text-muted-foreground hover:text-foreground" />
             <ThemeToggle />
           </nav>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="space-y-4 text-sm text-muted">
+        <footer className="space-y-4 text-sm text-muted-foreground">
           <WebMcpTools />
           <p>
             For agents:{" "}

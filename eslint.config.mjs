@@ -59,7 +59,7 @@ const eslintConfig = defineConfig([
   },
   // Formatting belongs to Prettier; turn off any rule that would fight it.
   prettier,
-  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts", ".claude/skills/**"]),
 ]);
 
 export default eslintConfig;

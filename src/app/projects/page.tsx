@@ -27,11 +27,13 @@ export default function ProjectsPage() {
               />
             )}
             <h2 className="font-medium">{project.name}</h2>
-            <p className="text-sm text-muted">{project.description}</p>
-            {project.tags.length > 0 && <p className="font-mono text-xs text-muted">{project.tags.join(" · ")}</p>}
+            <p className="text-sm text-muted-foreground">{project.description}</p>
+            {project.tags.length > 0 && (
+              <p className="font-mono text-xs text-muted-foreground">{project.tags.join(" · ")}</p>
+            )}
             <p className="flex gap-4 text-sm">
               {project.links.map((link) => (
-                <a key={link.href} href={link.href} className="text-accent underline">
+                <a key={link.href} href={link.href} className="text-primary underline">
                   {link.label}
                 </a>
               ))}
@@ -45,13 +47,13 @@ export default function ProjectsPage() {
         <ul className="divide-y divide-black/10 dark:divide-white/10">
           {archive.map((item) => (
             <li key={item.href} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4">
-              <span className="w-12 shrink-0 font-mono text-xs text-muted">{item.year ?? ""}</span>
+              <span className="w-12 shrink-0 font-mono text-xs text-muted-foreground">{item.year ?? ""}</span>
               <div className="space-y-1">
                 <a href={item.href} className="font-medium hover:underline">
                   {item.name}
                 </a>
-                <p className="text-sm text-muted">{item.description}</p>
-                <p className="font-mono text-xs text-muted">{item.tags.join(" · ")}</p>
+                <p className="text-sm text-muted-foreground">{item.description}</p>
+                <p className="font-mono text-xs text-muted-foreground">{item.tags.join(" · ")}</p>
               </div>
             </li>
           ))}
