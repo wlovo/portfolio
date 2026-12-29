@@ -1,5 +1,9 @@
 # Knowledge base update log
 
+## 2026-12-29
+
+- **Creation**: Added the [shadcn/ui decision](decisions/0009-shadcn-ui-on-base-ui.md) and the [shadcn agent tooling guide](guides/shadcn-agent-tooling.md).
+
 ## 2026-12-26
 
 - **Creation**: Added the [release automation decision](decisions/0008-releases-from-conventional-commits.md).

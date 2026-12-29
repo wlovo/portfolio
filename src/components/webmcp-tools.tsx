@@ -107,7 +107,7 @@ export function WebMcpTools() {
     <details className="group rounded-lg border border-black/10 p-3 text-sm dark:border-white/15">
       <summary className="cursor-pointer font-medium select-none">
         Agent mode{" "}
-        <span className="text-xs font-normal text-muted">
+        <span className="text-xs font-normal text-muted-foreground">
           {supported === null
             ? "checking…"
             : supported
@@ -121,7 +121,7 @@ export function WebMcpTools() {
           <code className="rounded bg-black/5 px-1 dark:bg-white/10">/api/mcp</code>.
         </p>
         {supported === false && (
-          <p className="text-xs text-muted">
+          <p className="text-xs text-muted-foreground">
             WebMCP is a Chrome origin trial. To try it, turn on{" "}
             <code className="rounded bg-black/5 px-1 dark:bg-white/10">chrome://flags/#enable-webmcp-testing</code> and
             relaunch Chrome.
@@ -129,7 +129,7 @@ export function WebMcpTools() {
         )}
         {supported && (
           <ul className="space-y-1 font-mono text-xs" aria-live="polite">
-            {log.length === 0 && <li className="text-muted">No tool calls yet.</li>}
+            {log.length === 0 && <li className="text-muted-foreground">No tool calls yet.</li>}
             {log.map((call) => (
               <li key={call.id}>
                 {call.ok ? "✓" : "✗"} {call.name}({JSON.stringify(call.input)})
