@@ -1,0 +1,62 @@
+---
+type: Plan
+title: Bring the Penpot redesign to v4
+description: Move the site to the redesign drafted in Penpot (shadcn/ui components, new color tokens, new page layouts), on v4 before it launches.
+tags: [redesign, ui, shadcn]
+status: draft
+generated: { by: "agent:claude-code", at: "2026-12-29T22:45:00Z" }
+sources:
+  - id: shadcn
+    resource: https://ui.shadcn.com/docs/components
+    title: shadcn/ui components
+---
+
+# Bring the Penpot redesign to v4
+
+## Purpose
+
+Visitors see the redesigned site: shadcn/ui components, the new teal and amber palette in light and dark, a clearer home page, project case studies and a résumé page for recruiters and hiring managers, while every page stays prerendered and usable by agents.
+
+## Context
+
+- The design lives in the owner's Penpot file "Portfolio": pages Design system, Components (shadcn's component set plus AI Elements), Desktop and Mobile. Its token sets use the same names as `src/app/globals.css`.
+- Components come from shadcn/ui on Base UI; see [the shadcn decision](../decisions/0009-shadcn-ui-on-base-ui.md). The work lands on `v4`; see [the version branches decision](../decisions/0002-version-branches-in-one-repository.md).
+- Owner decisions (2026-12-29): the home headline covers both identity work and agent tooling; "Get in touch" links to LinkedIn; the theme follows the visitor's system setting and falls back to dark; add a résumé page.
+- Constraints from `AGENTS.md`: content stays in `src/content/*.json`, every page stays prerendered, `/api/mcp` stays the only function.
+
+## Plan of work
+
+1. Set up shadcn/ui and its agent tooling (#20).
+2. Apply the redesign's color tokens, Card and Badge on the current pages, and the system-then-dark theme default.
+3. Header and footer: Navigation Menu on desktop, Sheet menu on mobile, résumé link, LinkedIn contact.
+4. Home page layout, with the terminal as a Code Block and agent activity as Trace.
+5. Projects page with a Toggle Group filter, and project case study pages.
+6. Résumé page from the content layer, printable.
+7. Light-theme pass and accessibility review, then the launch plan in [Launch v4](launch-v4.md).
+
+Steps 3 to 6 wait for the Penpot design to settle.
+
+## Validation
+
+- CI on each pull request: format, lint, Knip, typecheck, coverage, build, and Playwright with axe in light and dark mode.
+- Each page compared with its Penpot board at 1440 and 375 px wide.
+
+## Progress
+
+- [x] 2026-12-29 shadcn/ui setup merged (#20)
+- [ ] Color tokens, Card, Badge, theme default
+- [ ] Header and footer
+- [ ] Home
+- [ ] Projects and case studies
+- [ ] Résumé page
+- [ ] Light-theme and accessibility pass
+
+## Surprises and discoveries
+
+- The build environment for agent pull requests can't reach ui.shadcn.com, so components there are ported from shadcn's registry source on GitHub; `npx shadcn add <name> --diff` shows any difference.
+
+## Decision log
+
+- 2026-12-29: the redesign lands on `v4`, not a new `v5` branch, because v4 hasn't launched (owner).
+
+## Outcome

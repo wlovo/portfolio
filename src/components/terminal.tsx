@@ -13,8 +13,8 @@ export function Terminal({ children }: { children: ReactNode }) {
   const calls = useSyncExternalStore(toolCallLog.subscribe, toolCallLog.snapshot, toolCallLog.serverSnapshot);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-black/10 bg-stone-100 font-mono text-sm shadow-sm dark:border-white/15 dark:bg-stone-900">
-      <div className="flex items-center gap-1.5 border-b border-black/10 px-3 py-2 dark:border-white/10" aria-hidden>
+    <div className="overflow-hidden rounded-xl border bg-card font-mono text-sm text-card-foreground shadow-sm">
+      <div className="flex items-center gap-1.5 border-b px-3 py-2" aria-hidden>
         <span className="size-3 rounded-full bg-red-500" />
         <span className="size-3 rounded-full bg-yellow-500" />
         <span className="size-3 rounded-full bg-green-500" />
@@ -26,9 +26,7 @@ export function Terminal({ children }: { children: ReactNode }) {
           <p key={call.id}>
             <span className="text-primary">agent</span> <span className="text-muted-foreground">→</span> {call.name}(
             {JSON.stringify(call.input ?? {})}){" "}
-            <span className={call.ok ? "text-green-600 dark:text-green-400" : "text-red-500"}>
-              {call.ok ? "ok" : "error"}
-            </span>
+            <span className={call.ok ? "text-success" : "text-destructive"}>{call.ok ? "ok" : "error"}</span>
           </p>
         ))}
         <p>

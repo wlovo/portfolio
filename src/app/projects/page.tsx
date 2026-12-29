@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { archive, projects } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Projects" };
@@ -11,40 +13,41 @@ export default function ProjectsPage() {
       <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
-          <article
-            id={project.slug}
-            key={project.slug}
-            className="space-y-3 rounded-lg border border-black/10 p-4 dark:border-white/15"
-          >
+          <Card id={project.slug} key={project.slug}>
             {project.image && (
-              <Image
-                src={project.image}
-                alt=""
-                width={640}
-                height={360}
-                className="rounded-md"
-                sizes="(min-width: 640px) 360px, 100vw"
-              />
+              <Image src={project.image} alt="" width={640} height={360} sizes="(min-width: 640px) 360px, 100vw" />
             )}
-            <h2 className="font-medium">{project.name}</h2>
-            <p className="text-sm text-muted-foreground">{project.description}</p>
+            <CardHeader>
+              <CardTitle>
+                <h2>{project.name}</h2>
+              </CardTitle>
+              <CardDescription>{project.description}</CardDescription>
+            </CardHeader>
             {project.tags.length > 0 && (
-              <p className="font-mono text-xs text-muted-foreground">{project.tags.join(" · ")}</p>
+              <CardContent>
+                <ul className="flex flex-wrap gap-1.5" aria-label={`Technologies used in ${project.name}`}>
+                  {project.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary" render={<li />} className="font-mono">
+                      {tag}
+                    </Badge>
+                  ))}
+                </ul>
+              </CardContent>
             )}
-            <p className="flex gap-4 text-sm">
+            <CardFooter className="mt-auto gap-4">
               {project.links.map((link) => (
                 <a key={link.href} href={link.href} className="text-primary underline">
                   {link.label}
                 </a>
               ))}
-            </p>
-          </article>
+            </CardFooter>
+          </Card>
         ))}
       </div>
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Earlier projects</h2>
-        <ul className="divide-y divide-black/10 dark:divide-white/10">
+        <ul className="divide-y divide-border">
           {archive.map((item) => (
             <li key={item.href} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4">
               <span className="w-12 shrink-0 font-mono text-xs text-muted-foreground">{item.year ?? ""}</span>

@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 
 import { Command, Terminal } from "@/components/terminal";
+import { Badge } from "@/components/ui/badge";
 import { experience, site, skills } from "@/lib/content";
 import { experienceDuration } from "@/lib/date";
 
@@ -41,12 +42,9 @@ export default function Home() {
             {job.tags.length > 0 && (
               <ul className="flex flex-wrap gap-1.5 pt-1" aria-label={`Technologies used at ${job.company}`}>
                 {job.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded bg-black/5 px-2 py-0.5 font-mono text-xs text-muted-foreground dark:bg-white/10"
-                  >
+                  <Badge key={tag} variant="secondary" render={<li />} className="font-mono">
                     {tag}
-                  </li>
+                  </Badge>
                 ))}
               </ul>
             )}
@@ -58,9 +56,9 @@ export default function Home() {
         <h2 className="text-xl font-semibold">Skills</h2>
         <ul className="flex flex-wrap gap-2 text-sm">
           {skills.map((skill) => (
-            <li key={skill} className="rounded-full border border-black/10 px-3 py-1 dark:border-white/15">
+            <Badge key={skill} variant="outline" render={<li />} className="h-7 px-3 text-sm">
               {skill}
-            </li>
+            </Badge>
           ))}
         </ul>
       </section>

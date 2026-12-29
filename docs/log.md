@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **Creation**: Added the [plan to bring the Penpot redesign to v4](plans/redesign-on-v4.md) and noted in the [version branches decision](decisions/0002-version-branches-in-one-repository.md) that the redesign lands on v4.
 - **Creation**: Added the [shadcn/ui decision](decisions/0009-shadcn-ui-on-base-ui.md) and the [shadcn agent tooling guide](guides/shadcn-agent-tooling.md).
 
 ## 2026-12-26
