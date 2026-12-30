@@ -10,7 +10,7 @@ export function ProjectCard({ project, headingLevel = "h3" }: { project: Project
   const link = project.links[0];
 
   return (
-    <Card id={project.slug} className="gap-0 py-0 [--card-spacing:--spacing(6)]">
+    <Card id={project.slug} className="w-full gap-0 py-0 [--card-spacing:--spacing(6)]">
       {project.cover ? (
         <div
           aria-hidden

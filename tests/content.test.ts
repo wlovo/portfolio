@@ -13,6 +13,10 @@ describe("content", () => {
     expect(skills.length).toBeGreaterThan(0);
   });
 
+  it("features at most one project on the projects page", () => {
+    expect(projects.filter((project) => project.featured).length).toBeLessThanOrEqual(1);
+  });
+
   it("features only projects that exist", () => {
     expect(featuredProjects.map((project) => project.slug)).toEqual(home.featuredProjects);
   });
