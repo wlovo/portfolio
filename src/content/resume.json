@@ -1,0 +1,14 @@
+{
+  "summary": "Senior software engineer with {years} years at Capital One, Amazon Web Services and Generate Impact. I build identity and authentication systems at scale, including passkeys used by about a million customers, and developer and agent tooling such as MCP servers.",
+  "location": "D.C. metro area",
+  "focus": "Identity and authentication at scale, agent tooling",
+  "skillGroups": [
+    { "name": "Languages", "skills": ["Go", "Java", "Kotlin", "TypeScript", "JavaScript", "Python", "SQL"] },
+    { "name": "Cloud and data", "skills": ["AWS", "AWS Glue", "DynamoDB", "Serverless", "Snowflake", "PySpark"] },
+    { "name": "Web", "skills": ["React", "Next.js", "Node.js", "Express", "Redux", "HTML", "CSS"] },
+    {
+      "name": "Practices",
+      "skills": ["System Design", "CI/CD", "OpenTelemetry", "Splunk", "Passkeys", "Spring Boot", "Jest", "MySQL"]
+    }
+  ]
+}

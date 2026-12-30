@@ -6,6 +6,7 @@ export const siteNav = [
   { href: "/", label: "Work" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Résumé" },
 ] as const;
 
 /** Whether a nav item stands for the page at `pathname`. */

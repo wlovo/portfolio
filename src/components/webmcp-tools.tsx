@@ -8,7 +8,7 @@ import { portfolioTools } from "@/lib/agent/tools";
 import { getModelContext, toolCallLog, type WebMcpTool } from "@/lib/agent/webmcp";
 import { setTheme, type Theme } from "@/components/theme";
 
-const pages = { home: "/", projects: "/projects", about: "/about" } as const;
+const pages = { home: "/", projects: "/projects", about: "/about", resume: "/resume" } as const;
 
 /**
  * Registers the portfolio's tools with the visitor's browser agent through
@@ -45,7 +45,7 @@ export function WebMcpTools() {
     const pageTools: WebMcpTool[] = [
       {
         name: "navigate_to",
-        description: "Open a page of this portfolio: home, projects or about.",
+        description: "Open a page of this portfolio: home, projects, about or resume.",
         inputSchema: {
           type: "object",
           properties: { page: { type: "string", enum: Object.keys(pages) } },

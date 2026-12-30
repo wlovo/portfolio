@@ -16,17 +16,15 @@ import {
 
 interface Props {
   name: string;
-  /** The résumé PDF, when site.json has one. */
-  resumeHref?: string;
   contactHref: string;
   social: readonly { label: string; href: string }[];
 }
 
-export function SiteHeader({ name, resumeHref, contactHref, social }: Props) {
+export function SiteHeader({ name, contactHref, social }: Props) {
   const pathname = usePathname();
 
   return (
-    <header className="border-b">
+    <header className="border-b print:hidden">
       <div className="mx-auto flex h-[72px] max-w-[1168px] items-center justify-between gap-4 px-6 sm:h-[84px]">
         <Link
           href="/"
@@ -52,16 +50,6 @@ export function SiteHeader({ name, resumeHref, contactHref, social }: Props) {
                   </NavigationMenuItem>
                 );
               })}
-              {resumeHref && (
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    className="px-3 text-[15px] font-medium text-muted-foreground hover:text-foreground"
-                    render={<a href={resumeHref} download />}
-                  >
-                    Résumé
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              )}
             </NavigationMenuList>
           </NavigationMenu>
           <ThemeToggle />
@@ -71,7 +59,7 @@ export function SiteHeader({ name, resumeHref, contactHref, social }: Props) {
           >
             Get in touch
           </a>
-          <MobileMenu pathname={pathname} resumeHref={resumeHref} contactHref={contactHref} social={social} />
+          <MobileMenu pathname={pathname} contactHref={contactHref} social={social} />
         </div>
       </div>
     </header>

@@ -6,6 +6,7 @@ import educationRaw from "@/content/education.json";
 import aboutRaw from "@/content/about.json";
 import archiveRaw from "@/content/archive.json";
 import homeRaw from "@/content/home.json";
+import resumeRaw from "@/content/resume.json";
 
 import {
   siteSchema,
@@ -16,6 +17,7 @@ import {
   aboutSchema,
   archiveItemSchema,
   homeSchema,
+  resumeSchema,
 } from "./schema";
 
 /**
@@ -38,3 +40,4 @@ export const home = homeSchema.parse(homeRaw);
 export const featuredProjects = home.featuredProjects.flatMap((slug) =>
   projects.filter((project) => project.slug === slug),
 );
+export const resume = resumeSchema.parse(resumeRaw);
