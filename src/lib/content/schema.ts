@@ -42,8 +42,12 @@ export const projectSchema = z.object({
   links: z.array(linkSchema),
   tags: z.array(z.string()),
   image: z.string().optional(),
-  /** A short description for project cards on the home page. */
+  /** A short description for project cards. */
   summary: z.string().optional(),
+  /** The projects page filter this project shows under. Projects without one show only under All. */
+  category: z.enum(["ai", "web", "research"]).optional(),
+  /** Shown large at the top of the projects page. At most one project sets it. */
+  featured: z.boolean().optional(),
   /** A terminal-style card cover, used in place of an image. */
   cover: z.object({ command: z.string(), output: z.string() }).optional(),
 });

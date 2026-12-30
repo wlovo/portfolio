@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   { path: "/", heading: /William/ },
-  { path: "/projects", heading: /Projects/ },
+  { path: "/projects", heading: /Things I.ve built/ },
   { path: "/about", heading: /About/ },
 ];
 
