@@ -78,6 +78,7 @@ export const educationSchema = z.object({
   info: z.array(infoItemSchema),
   coursework: z.array(z.string()),
   research: z.object({
+    title: z.string(),
     description: z.string(),
     links: z.array(linkSchema),
   }),
@@ -86,7 +87,11 @@ export const educationSchema = z.object({
 export const aboutSchema = z.object({
   image: z.string(),
   imageAlt: z.string(),
+  /** The About page heading. */
+  greeting: z.string(),
   bio: z.array(z.string()),
+  /** Extra facts for the About page, after where William is based and his current role. */
+  quickFacts: z.array(z.object({ label: z.string(), value: z.string() })),
   social: z.array(linkSchema),
 });
 

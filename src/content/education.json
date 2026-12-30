@@ -5,9 +5,18 @@
   "location": "Harrisonburg, VA",
   "date": "May 2020",
   "info": [
-    { "label": "Minors", "value": "Mathematics, Data Analytics" },
-    { "label": "Awards", "value": "President's List, Madison Forever Scholarship" },
-    { "label": "Honors", "value": "Summa Cum Laude, Honors College, Upsilon Pi Epsilon" }
+    {
+      "label": "Minors",
+      "value": "Mathematics, Data Analytics"
+    },
+    {
+      "label": "Awards",
+      "value": "President's List, Madison Forever Scholarship"
+    },
+    {
+      "label": "Honors",
+      "value": "Summa Cum Laude, Honors College, Upsilon Pi Epsilon"
+    }
   ],
   "coursework": [
     "Algorithms Analysis and Design",
@@ -20,10 +29,17 @@
     "Machine Learning"
   ],
   "research": {
+    "title": "Detecting credit card fraud",
     "description": "Honors thesis on detecting credit card fraud using machine learning techniques. Published and presented at ACM SE 2020.",
     "links": [
-      { "label": "ACM Digital Library", "href": "https://dl.acm.org/doi/10.1145/3323994.3369892" },
-      { "label": "JMU Scholarly Commons", "href": "https://commons.lib.jmu.edu/honors202029/86/" }
+      {
+        "label": "ACM Digital Library",
+        "href": "https://dl.acm.org/doi/10.1145/3323994.3369892"
+      },
+      {
+        "label": "JMU Scholarly Commons",
+        "href": "https://commons.lib.jmu.edu/honors202029/86/"
+      }
     ]
   }
 }

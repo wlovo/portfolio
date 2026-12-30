@@ -57,6 +57,7 @@ The Penpot design was finished on 2026-12-29.
 
 ## Decision log
 
+- 2026-12-30: the About page follows the Penpot board: photo, greeting and a shorter bio, LinkedIn and GitHub buttons, then Quick facts, Education and Research. Relevant coursework is no longer shown on the page; agents still get it from `get_education_and_skills`.
 - 2026-12-30: case studies live at `/projects/<slug>` and are built only for projects with a `caseStudy` in `projects.json`; the others keep linking out. The design's screenshot carousel is left out until real screenshots of v4 exist, and "Ask about this project" waits on the decision about a paid AI model. The Quality section lists the checks CI runs instead of a test count, which would go stale. A content test checks that every file and code line a case study shows from this repository is real.
 - 2026-12-30: the header search is shadcn's Command in a Dialog (adds `cmdk`, owner approved). It searches pages, projects, jobs and earlier projects passed in from the content layer at build time, so it needs no API route.
 - 2026-12-30: the résumé page lives at `/resume` and the nav links there instead of downloading the PDF. Download PDF shows only once `resume.placeholder` is off; Print uses print styles that leave out the nav, footer and Agent mode panel. Its copy and skill groups are in `src/content/resume.json`, and jobs can list `resumeTags`.

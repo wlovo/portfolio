@@ -1,10 +1,21 @@
 {
   "image": "/profile-picture.webp",
   "imageAlt": "William Lovo",
+  "greeting": "Hi, I'm William.",
   "bio": [
-    "Hi, I'm William \u2014 a software engineer based in the D.C. metro area. I currently work at Capital One as a Senior Software Engineer. Before that, I spent several years at Amazon Web Services building developer tooling and automation.",
-    "I graduated from James Madison University with a B.S. in Computer Science (Summa Cum Laude) with a focus on machine learning research. My honors thesis explored strategies for detecting credit card fraud.",
-    "Outside of work, I enjoy building side projects, exploring new technologies, and continuously learning. This site is one of those projects. It's built so AI agents can read and use it as easily as people can."
+    "I'm a software engineer in the D.C. metro area, working at Capital One as a Senior Software Engineer. Before that I spent several years at Amazon Web Services building developer tooling and automation.",
+    "I studied Computer Science at James Madison University (Summa Cum Laude), where my honors thesis looked at detecting credit card fraud with machine learning.",
+    "Outside of work I build side projects, like this site, which AI agents can read and use as easily as people can."
+  ],
+  "quickFacts": [
+    {
+      "label": "Focus",
+      "value": "Identity, passkeys, AWS at scale, agent tooling"
+    },
+    {
+      "label": "Languages",
+      "value": "Go, Java, TypeScript, Python"
+    }
   ],
   "social": [
     {
