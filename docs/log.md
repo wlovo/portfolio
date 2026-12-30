@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- **Update**: `wlovo.vercel.app` now serves v4: the [v4 launch plan](plans/launch-v4.md) marks the move done, and the [origin trial decision](decisions/0006-origin-trial-token-as-header.md) names it as the origin to register.
 - **Update**: The [v4 launch plan](plans/launch-v4.md) gives the steps to move `wlovo.vercel.app` to the v4 project, the rollback, and the origin trial token for the new origin. The [content guide](guides/edit-content.md) names `site.url`.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) covers the About page redesign.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) and [content guide](guides/edit-content.md) cover project case study pages.

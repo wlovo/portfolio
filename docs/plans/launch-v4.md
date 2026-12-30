@@ -4,7 +4,7 @@ title: Launch v4 on wlovo.vercel.app
 description: What's left before the v4 site replaces the 3.0 site at wlovo.vercel.app.
 tags: [launch, vercel, v4]
 status: draft
-generated: { by: "agent:claude-code", at: "2026-12-30T05:30:00Z" }
+generated: { by: "agent:claude-code", at: "2026-12-30T16:30:00Z" }
 ---
 
 # Launch v4 on wlovo.vercel.app
@@ -15,7 +15,7 @@ Visitors to wlovo.vercel.app see the v4 site, with WebMCP working in Chrome, and
 
 ## Context
 
-- v4 already deploys to production from the `v4` branch on its own Vercel project, `portfolio`. `wlovo.vercel.app` is still a domain of the 3.0 project, `profile-site-3-0`.
+- v4 deploys to production from the `v4` branch on its own Vercel project, `portfolio`. Since 2026-12-30, `wlovo.vercel.app` is a domain of that project; the 3.0 project, `profile-site-3-0`, keeps its last production deployment.
 - A `.vercel.app` name belongs to one project at a time, so it has to be removed from the 3.0 project before the v4 project can add it.
 - `site.url` in `src/content/site.json` is the production origin. Canonical links, Open Graph, the sitemap and `robots.txt` are built from it, so they already name `wlovo.vercel.app` before the switch.
 - The owner decides when to launch; see [the version branches decision](../decisions/0002-version-branches-in-one-repository.md).
@@ -44,7 +44,7 @@ The WebMCP origin trial token is tied to one exact origin. A token registered fo
 
 - [ ] Real résumé
 - [ ] Origin trial token
-- [ ] Alias moved
+- [x] Alias moved (2026-12-30, by the owner in the Vercel dashboard)
 - [ ] 3.0 retired
 
 ## Surprises and discoveries

@@ -14,6 +14,12 @@ describe("/llms.txt", () => {
     for (const tool of portfolioTools) expect(body).toContain(`\`${tool.name}\``);
   });
 
+  it("gives agents the full production address of the MCP server", async () => {
+    const body = await GET().text();
+    expect(body).toContain(`Site: ${site.url}`);
+    expect(body).toContain(`${site.url}/api/mcp`);
+  });
+
   it("leaves out the résumé while it is a placeholder", async () => {
     const body = await GET().text();
     if (site.resume?.placeholder) expect(body).not.toContain("Résumé (PDF)");
