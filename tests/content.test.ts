@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -28,6 +30,23 @@ describe("content", () => {
     const known = new Set([...skills, ...experience.flatMap((job) => job.tags)]);
     for (const skill of resume.skillGroups.flatMap((group) => group.skills)) expect(known).toContain(skill);
     for (const job of experience) for (const tag of job.resumeTags ?? []) expect(job.tags).toContain(tag);
+  });
+
+  it("keeps case studies true to the code they show", () => {
+    const thisRepo = "https://github.com/wlovo/portfolio/";
+    for (const project of projects) {
+      const study = project.caseStudy;
+      if (!study) continue;
+      const repo = project.links[0]?.href ?? "";
+      if (study.code) expect(study.code.href.startsWith(`${repo}/`)).toBe(true);
+      // Files and code from this repository are checked against the files themselves.
+      if (!`${repo}/`.startsWith(thisRepo)) continue;
+      for (const file of study.files ?? []) expect(existsSync(file), file).toBe(true);
+      if (study.code) {
+        const source = readFileSync(study.code.file, "utf8");
+        for (const line of study.code.lines) expect(source, line).toContain(line);
+      }
+    }
   });
 
   it("features at most one project on the projects page", () => {

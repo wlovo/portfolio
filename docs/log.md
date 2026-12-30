@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- **Update**: The [redesign plan](plans/redesign-on-v4.md) and [content guide](guides/edit-content.md) cover project case study pages.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) and [content guide](guides/edit-content.md) cover the résumé page.
 - **Update**: The [content guide](guides/edit-content.md) covers `home.json` and the short home-page fields.
 - **Update**: Marked the colors step done in the [redesign plan](plans/redesign-on-v4.md) and noted the header decisions.

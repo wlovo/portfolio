@@ -16,7 +16,59 @@
       "command": "$ curl /api/mcp tools/list",
       "output": "get_profile · list_projects · …"
     },
-    "category": "ai"
+    "category": "ai",
+    "caseStudy": {
+      "intro": "An agent-ready portfolio. Built with Next.js 16, React 19 and Tailwind CSS 4, it gives browser agents and MCP clients the same typed tools.",
+      "overview": "Portfolio v4 is the site you're on. Every page registers typed, read-only tools through WebMCP, and the same tools are served to any MCP client at /api/mcp. An agent can list projects or search experience without scraping the page.",
+      "build": "Content lives in typed JSON files. One set of tools reads it, and two thin layers expose those tools: WebMCP in the browser and a remote MCP route on Vercel. Pages and tools can't drift apart because they read the same data.",
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Design and build, solo"
+        },
+        {
+          "label": "Stack",
+          "value": "Next.js 16, React 19, Tailwind CSS 4"
+        },
+        {
+          "label": "Agent access",
+          "value": "WebMCP and /api/mcp"
+        },
+        {
+          "label": "Hosting",
+          "value": "Vercel"
+        }
+      ],
+      "files": [
+        "src/app/api/mcp/route.ts",
+        "src/app/page.tsx",
+        "src/lib/agent/tools.ts",
+        "src/lib/agent/webmcp.ts",
+        "AGENTS.md",
+        "src/app/llms.txt/route.ts"
+      ],
+      "code": {
+        "file": "src/lib/agent/tools.ts",
+        "href": "https://github.com/wlovo/portfolio/blob/v4/src/lib/agent/tools.ts",
+        "lines": [
+          "export const getProfile = defineTool({",
+          "  name: \"get_profile\",",
+          "  inputSchema: z.object({}),",
+          "  run: () => ({",
+          "    name: site.fullName,"
+        ]
+      },
+      "quality": {
+        "body": "Every pull request runs these checks before it can merge.",
+        "checks": [
+          "Unit tests in Vitest, with coverage floors on the content layer and tools",
+          "Browser tests in Playwright on every page",
+          "Accessibility checks with axe against WCAG 2.1 AA, in light and dark",
+          "Type checking, linting, formatting and unused-code checks",
+          "A production build, and a security scan of the CI workflows"
+        ]
+      }
+    }
   },
   {
     "slug": "dev-env-mcp",
