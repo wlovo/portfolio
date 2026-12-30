@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.1.0](https://github.com/wlovo/portfolio/compare/v4.0.0...v4.1.0) (2026-12-30)
+
+
+### Features
+
+* **about:** redesign the About page ([#31](https://github.com/wlovo/portfolio/issues/31)) ([f59b9ac](https://github.com/wlovo/portfolio/commit/f59b9ac18920d0404913ce5215218e4c76ad4d2c))
+* **projects:** add project case study pages ([#30](https://github.com/wlovo/portfolio/issues/30)) ([eebf4fc](https://github.com/wlovo/portfolio/commit/eebf4fcec4c0432ceab0de8043e5135dda001616))
+* **resume:** add a printable résumé page for recruiters ([#28](https://github.com/wlovo/portfolio/issues/28)) ([21c6b35](https://github.com/wlovo/portfolio/commit/21c6b35524e91f9849356c3564e575c74fd021d3))
+* **search:** add Ctrl K site search with shadcn Command ([#29](https://github.com/wlovo/portfolio/issues/29)) ([49b6da5](https://github.com/wlovo/portfolio/commit/49b6da58d6be6abe14943fb655be2a09a2885bca))
+* **seo:** name wlovo.vercel.app as the production URL ([#34](https://github.com/wlovo/portfolio/issues/34)) ([cddc95b](https://github.com/wlovo/portfolio/commit/cddc95b018f4eb232f0f02b9e0114274789fce8d))
+
 ## [4.0.0](https://github.com/wlovo/portfolio/compare/v0.1.0...v4.0.0) (2026-12-30)
 
 ### Features
