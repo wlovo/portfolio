@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,11 +51,21 @@ export function ProjectCard({ project, headingLevel = "h3" }: { project: Project
           </ul>
         </CardContent>
       )}
-      {link && (
+      {(project.caseStudy ?? link) && (
         <CardFooter className="mt-auto border-t-0 bg-transparent pt-4">
-          <a href={link.href} className="text-sm text-primary hover:underline">
-            {projectLinkLabel(link.label)} <span aria-hidden>→</span>
-          </a>
+          {project.caseStudy ? (
+            <Link href={`/projects/${project.slug}`} className="text-sm text-primary hover:underline">
+              Read the case study <span aria-hidden>→</span>
+              <span className="sr-only"> for {project.name}</span>
+            </Link>
+          ) : (
+            link && (
+              <a href={link.href} className="text-sm text-primary hover:underline">
+                {projectLinkLabel(link.label)} <span aria-hidden>→</span>
+                <span className="sr-only"> for {project.name}</span>
+              </a>
+            )
+          )}
         </CardFooter>
       )}
     </Card>

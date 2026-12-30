@@ -34,7 +34,11 @@ const search = {
   pages: siteNav.map((item) => ({ label: item.label === "Work" ? "Home" : item.label, href: item.href })),
   projects: projects
     .filter((project) => project.category)
-    .map((project) => ({ label: project.name, href: `/projects#${project.slug}`, keywords: project.tags })),
+    .map((project) => ({
+      label: project.name,
+      href: project.caseStudy ? `/projects/${project.slug}` : `/projects#${project.slug}`,
+      keywords: project.tags,
+    })),
   experience: experience.map((job) => ({
     label: `${job.title}, ${job.company}`,
     href: "/resume",

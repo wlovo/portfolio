@@ -52,6 +52,21 @@ export const projectSchema = z.object({
   featured: z.boolean().optional(),
   /** A terminal-style card cover, used in place of an image. */
   cover: z.object({ command: z.string(), output: z.string() }).optional(),
+  /** A case study page at /projects/<slug>. Projects without one link out instead. */
+  caseStudy: z
+    .object({
+      /** One or two sentences under the page title. */
+      intro: z.string(),
+      overview: z.string(),
+      build: z.string(),
+      glance: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+      /** Files to show as a tree, as paths from the repository root. */
+      files: z.array(z.string()).optional(),
+      /** A short excerpt of real code. content.test.ts checks every line is in the file. */
+      code: z.object({ file: z.string(), href: z.url(), lines: z.array(z.string()).min(1) }).optional(),
+      quality: z.object({ body: z.string(), checks: z.array(z.string()).min(1) }).optional(),
+    })
+    .optional(),
 });
 
 export const educationSchema = z.object({
