@@ -53,3 +53,17 @@ test("serves llms.txt as Markdown", async ({ request }) => {
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("text/markdown");
 });
+
+test("serves robots.txt and a sitemap on the production origin", async ({ request }) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBe(true);
+  expect(await robots.text()).toContain("Sitemap: https://wlovo.vercel.app/sitemap.xml");
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).toContain("<loc>https://wlovo.vercel.app/resume</loc>");
+});
+
+test("points each page's canonical link at the production origin", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://wlovo.vercel.app/about");
+});

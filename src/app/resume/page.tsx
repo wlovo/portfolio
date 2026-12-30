@@ -14,6 +14,7 @@ import { fill } from "@/lib/fill";
 export const metadata: Metadata = {
   title: "Résumé",
   description: `Résumé of ${site.fullName}, ${site.role}: experience, education, research and skills.`,
+  alternates: { canonical: "/resume" },
 };
 
 async function Years({ text }: { text: string }) {

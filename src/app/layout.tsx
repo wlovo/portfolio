@@ -16,15 +16,24 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  // Relative URLs below and in each page's metadata resolve against the production origin.
+  metadataBase: new URL(site.url),
   title: { default: site.metadata.title, template: `%s · ${site.name}` },
   description: site.metadata.description,
   keywords: site.metadata.keywords,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.metadata.title,
+    description: site.metadata.description,
+  },
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.fullName,
+  url: site.url,
   jobTitle: site.role,
   worksFor: { "@type": "Organization", name: site.company },
   sameAs: about.social.map((link) => link.href),

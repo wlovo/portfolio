@@ -6,7 +6,7 @@ tags: [webmcp, chrome, headers]
 status: stable
 x-adr-status: accepted
 x-adr-date: "2026-12-25"
-generated: { by: "agent:claude-code", at: "2026-12-25T23:55:00Z" }
+generated: { by: "agent:claude-code", at: "2026-12-30T16:30:00Z" }
 sources:
   - id: origin-trial
     resource: https://github.com/wlovo/portfolio/blob/v4/src/lib/agent/origin-trial.ts
@@ -26,6 +26,6 @@ Chrome enables an origin trial from an `Origin-Trial` response header or a `<met
 
 ## Consequences
 
-WebMCP turns on for visitors only on origins registered for the trial. Elsewhere the site shows that WebMCP isn't available and works as usual.
+WebMCP turns on for visitors only on origins registered for the trial. Elsewhere the site shows that WebMCP isn't available and works as usual. Production is `https://wlovo.vercel.app`, so that is the origin to register; a token for the Vercel project's own `.vercel.app` address doesn't work there.
 
 [^origin-trial]: Origin trial header helper
