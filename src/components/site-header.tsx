@@ -30,7 +30,7 @@ export function SiteHeader({ name, resumeHref, contactHref, social }: Props) {
       <div className="mx-auto flex h-[72px] max-w-[1168px] items-center justify-between gap-4 px-6 sm:h-[84px]">
         <Link
           href="/"
-          className="rounded-md font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1"
+          className="rounded-md text-xl font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1"
         >
           {name}
         </Link>
