@@ -44,7 +44,7 @@ const eslintConfig = defineConfig([
     // Keep them close to upstream so `shadcn add --diff` stays readable: upstream uses `||` on
     // purpose where an empty string should fall back too.
     files: ["src/components/ui/**"],
-    rules: { "@typescript-eslint/prefer-nullish-coalescing": "off" },
+    rules: { "@typescript-eslint/prefer-nullish-coalescing": "off", "@typescript-eslint/no-empty-function": "off" },
   },
   {
     files: ["**/*.{ts,tsx}"],

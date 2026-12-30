@@ -104,7 +104,7 @@ export function WebMcpTools() {
   }, [router]);
 
   return (
-    <details className="group rounded-lg border border-black/10 p-3 text-sm dark:border-white/15">
+    <details className="group rounded-lg border p-3 text-sm">
       <summary className="cursor-pointer font-medium select-none">
         Agent mode{" "}
         <span className="text-xs font-normal text-muted-foreground">
@@ -118,13 +118,12 @@ export function WebMcpTools() {
       <div className="mt-3 space-y-2">
         <p>
           This site exposes typed tools to AI agents: in the browser through WebMCP, and to any MCP client at{" "}
-          <code className="rounded bg-black/5 px-1 dark:bg-white/10">/api/mcp</code>.
+          <code className="rounded bg-muted px-1">/api/mcp</code>.
         </p>
         {supported === false && (
           <p className="text-xs text-muted-foreground">
             WebMCP is a Chrome origin trial. To try it, turn on{" "}
-            <code className="rounded bg-black/5 px-1 dark:bg-white/10">chrome://flags/#enable-webmcp-testing</code> and
-            relaunch Chrome.
+            <code className="rounded bg-muted px-1">chrome://flags/#enable-webmcp-testing</code> and relaunch Chrome.
           </p>
         )}
         {supported && (

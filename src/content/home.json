@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "headline": "I build secure identity systems at scale, and software AI agents can use.",
+    "subcopy": "{years} years across Capital One and AWS: passkeys for about a million customers, services at 500+ transactions per second, and MCP tools for developers.",
+    "focus": "identity · passkeys · AWS at scale · agent tooling"
+  },
+  "stats": [
+    { "value": "~1M", "caption": "passkeys created by customers" },
+    { "value": "500+", "caption": "transactions per second, in production" },
+    { "value": "30%", "caption": "lower compute cost after a Fargate move" },
+    { "value": "{years} yrs", "caption": "building at Capital One and AWS" }
+  ],
+  "featuredProjects": ["dev-env-mcp", "portfolio-v4", "credit-card-fraud"],
+  "agents": {
+    "eyebrow": "Built for agents too",
+    "title": "AI agents can read and use this site.",
+    "body": "Every page registers typed tools through WebMCP, and the same tools are served to MCP clients. Ask your agent to list my projects or search my experience.",
+    "exampleRun": [
+      {
+        "title": "Reasoning",
+        "description": "Looking for projects that use MCP, then checking which have public code."
+      },
+      { "title": "list_projects({})", "description": "{projects} projects returned", "code": true },
+      {
+        "title": "search_portfolio({ q: \"MCP\" })",
+        "description": "matches in projects and experience",
+        "code": true
+      },
+      { "title": "Opening DevEnvMCP", "description": "running", "code": true, "running": true }
+    ]
+  }
+}

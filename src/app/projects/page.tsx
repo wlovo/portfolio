@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Projects" };
 
 export default function ProjectsPage() {
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8">
       <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (

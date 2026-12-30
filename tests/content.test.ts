@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { about, archive, education, experience, projects, site, skills } from "@/lib/content";
+import { about, archive, education, experience, featuredProjects, home, projects, site, skills } from "@/lib/content";
 
 describe("content", () => {
   it("loads every content file through its schema", () => {
@@ -11,6 +11,10 @@ describe("content", () => {
     expect(archive.length).toBeGreaterThan(0);
     expect(education.school).toBeTruthy();
     expect(skills.length).toBeGreaterThan(0);
+  });
+
+  it("features only projects that exist", () => {
+    expect(featuredProjects.map((project) => project.slug)).toEqual(home.featuredProjects);
   });
 
   it("gives every project a unique slug", () => {

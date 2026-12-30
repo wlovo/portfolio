@@ -10,7 +10,12 @@
       }
     ],
     "tags": ["TypeScript", "Next.js", "React", "WebMCP", "MCP", "Vercel"],
-    "image": "/projects/profile-site.png"
+    "image": "/projects/profile-site.png",
+    "summary": "This site. Next.js 16 and React 19, with the same typed tools served to browser agents and MCP clients.",
+    "cover": {
+      "command": "$ curl /api/mcp tools/list",
+      "output": "get_profile · list_projects · …"
+    }
   },
   {
     "slug": "dev-env-mcp",
@@ -22,7 +27,12 @@
         "href": "https://github.com/wlovo/dev-env-mcp"
       }
     ],
-    "tags": ["Go", "MCP", "Docker", "AI tooling"]
+    "tags": ["Go", "MCP", "Docker", "AI tooling"],
+    "summary": "An MCP server in Go that gives AI assistants one interface to local Docker dev environments.",
+    "cover": {
+      "command": "$ dev-env-mcp up",
+      "output": "4 services healthy · ports 3000, 5432"
+    }
   },
   {
     "slug": "blog-app",
@@ -52,7 +62,8 @@
       }
     ],
     "tags": ["Python", "Keras", "TensorFlow", "Machine Learning", "Anomaly Detection", "Data Science"],
-    "image": "/projects/credit-card-fraud.png"
+    "image": "/projects/credit-card-fraud.png",
+    "summary": "Honors thesis on machine learning for fraud detection, presented at ACM SE 2020."
   },
   {
     "slug": "whats-next",
