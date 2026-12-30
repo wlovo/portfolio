@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- **Update**: The [release automation decision](decisions/0008-releases-from-conventional-commits.md) notes that Prettier skips the generated changelog and that the `4.0.0` pin is gone.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) covers the About page redesign.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) and [content guide](guides/edit-content.md) cover project case study pages.
 - **Update**: The [redesign plan](plans/redesign-on-v4.md) and [content guide](guides/edit-content.md) cover the résumé page.
