@@ -8,6 +8,12 @@
     "href": "/resume.pdf",
     "placeholder": true
   },
+  "contact": {
+    "eyebrow": "Let's talk",
+    "title": "Building something in identity or agent tooling?",
+    "body": "I'm happy to talk about roles, side projects or anything on this site.",
+    "cta": "Message me on LinkedIn"
+  },
   "metadata": {
     "title": "William Lovo - Portfolio",
     "description": "Portfolio of William H. Lovo — a Senior Software Engineer in the D.C. metro area, showcasing professional experience, projects, and education.",

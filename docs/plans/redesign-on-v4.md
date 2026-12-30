@@ -4,7 +4,7 @@ title: Bring the Penpot redesign to v4
 description: Move the site to the redesign drafted in Penpot (shadcn/ui components, new color tokens, new page layouts), on v4 before it launches.
 tags: [redesign, ui, shadcn]
 status: draft
-generated: { by: "agent:claude-code", at: "2026-12-29T22:45:00Z" }
+generated: { by: "agent:claude-code", at: "2026-12-30T03:10:00Z" }
 sources:
   - id: shadcn
     resource: https://ui.shadcn.com/docs/components
@@ -28,13 +28,13 @@ Visitors see the redesigned site: shadcn/ui components, the new teal and amber p
 
 1. Set up shadcn/ui and its agent tooling (#20).
 2. Apply the redesign's color tokens, Card and Badge on the current pages, and the system-then-dark theme default.
-3. Header and footer: Navigation Menu on desktop, Sheet menu on mobile, résumé link, LinkedIn contact.
+3. Header and footer: Navigation Menu on desktop, Sheet menu on mobile, résumé link, LinkedIn contact. The header's Search button (Command palette with Ctrl K) follows separately, because shadcn's Command needs a new runtime package.
 4. Home page layout, with the terminal as a Code Block and agent activity as Trace.
 5. Projects page with a Toggle Group filter, and project case study pages.
 6. Résumé page from the content layer, printable.
 7. Light-theme pass and accessibility review, then the launch plan in [Launch v4](launch-v4.md).
 
-Steps 3 to 6 wait for the Penpot design to settle.
+The Penpot design was finished on 2026-12-29.
 
 ## Validation
 
@@ -44,7 +44,7 @@ Steps 3 to 6 wait for the Penpot design to settle.
 ## Progress
 
 - [x] 2026-12-29 shadcn/ui setup merged (#20)
-- [ ] Color tokens, Card, Badge, theme default
+- [x] 2026-12-30 Color tokens, Card, Badge, theme default (#22)
 - [ ] Header and footer
 - [ ] Home
 - [ ] Projects and case studies
@@ -57,6 +57,7 @@ Steps 3 to 6 wait for the Penpot design to settle.
 
 ## Decision log
 
+- 2026-12-30: the home page is labeled "Work" in the header, as in the design. The Résumé link downloads the PDF until the résumé page exists.
 - 2026-12-29: the redesign lands on `v4`, not a new `v5` branch, because v4 hasn't launched (owner).
 
 ## Outcome

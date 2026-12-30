@@ -87,6 +87,13 @@ export const siteSchema = z.object({
       placeholder: z.boolean().optional(),
     })
     .optional(),
+  /** The "let's talk" block at the foot of every page. Its button goes to the LinkedIn link in about.json. */
+  contact: z.object({
+    eyebrow: z.string(),
+    title: z.string(),
+    body: z.string(),
+    cta: z.string(),
+  }),
   metadata: z.object({
     title: z.string(),
     description: z.string(),
