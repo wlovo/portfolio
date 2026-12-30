@@ -124,6 +124,7 @@ export default function ResumePage() {
 
           <section aria-labelledby="research-title" className="flex break-inside-avoid-page flex-col gap-3">
             <Eyebrow id="research-title">Research</Eyebrow>
+            <h3 className="text-xl font-semibold">{education.research.title}</h3>
             <p>{education.research.description}</p>
             <p className="flex flex-wrap gap-4 text-sm">
               {education.research.links.map((link) => (
