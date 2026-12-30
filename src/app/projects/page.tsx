@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { archive, projects } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", alternates: { canonical: "/projects" } };
 
 const categoryLabels = { ai: "AI tooling", web: "Web app", research: "Research" } as const;
 

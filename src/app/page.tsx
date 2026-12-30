@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
@@ -17,6 +18,8 @@ async function Filled({ text }: { text: string }) {
   cacheLife("days");
   return <>{fill(text, { years: experienceYears(site.startDate), projects: projects.length })}</>;
 }
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const linkedIn = about.social.find((link) => link.label === "LinkedIn");
 

@@ -38,7 +38,9 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).slug);
-  return found ? { title: found.project.name, description: found.study.intro } : {};
+  if (!found) return {};
+  const { project, study } = found;
+  return { title: project.name, description: study.intro, alternates: { canonical: `/projects/${project.slug}` } };
 }
 
 /** The project after this one in the grid, so readers can keep going. */
