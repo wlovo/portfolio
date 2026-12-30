@@ -7,3 +7,5 @@ package-lock.json
 next-env.d.ts
 .claude/skills/
 skills-lock.json
+# release-please writes CHANGELOG.md in its own Markdown style on every release pull request.
+CHANGELOG.md

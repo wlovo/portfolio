@@ -6,7 +6,7 @@ tags: [release, git, ci]
 status: stable
 x-adr-status: accepted
 x-adr-date: "2026-12-25"
-generated: { by: "agent:claude-code", at: "2026-12-26T00:10:00Z" }
+generated: { by: "agent:claude-code", at: "2026-12-30T16:30:00Z" }
 sources:
   - id: release-please
     resource: https://github.com/googleapis/release-please
@@ -23,7 +23,8 @@ sources:
 
 - Pull request titles follow Conventional Commits (`feat:`, `fix:`, `docs:` and so on); a required `pr title` check enforces it. Squash merges make the title the commit message.
 - `.github/workflows/release.yml` runs release-please on each push to `v4`. It keeps one release pull request open; merging it bumps `package.json`, updates `CHANGELOG.md`, tags the release and creates a GitHub Release.[^release-please]
-- The first release is pinned to `4.0.0` with `release-as` and waits for the v4 launch; see [the launch plan](../plans/launch-v4.md).
+- The first release was pinned to `4.0.0` with `release-as`; see [the launch plan](../plans/launch-v4.md). `v4.0.0` is tagged, so the pin is gone and later versions follow the commits.
+- `CHANGELOG.md` is generated, so Prettier ignores it. release-please writes `*` bullets and extra blank lines, and formatting its pull request by hand would be needed on every release.
 
 ## Consequences
 
