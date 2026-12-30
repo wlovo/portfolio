@@ -14,6 +14,6 @@ test("Ctrl K opens the site search and a result opens its page", async ({ page }
 test("the Search button opens the same dialog", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Search the site" }).click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Search the site" })).toBeVisible();
 });

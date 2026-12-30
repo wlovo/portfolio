@@ -70,7 +70,6 @@ export function SiteSearch({ groups }: { groups: SearchGroups }) {
       <Button
         variant="outline"
         className="hidden h-9 gap-2 pr-1.5 pl-3 font-normal text-muted-foreground md:inline-flex"
-        aria-label="Search the site"
         aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
         onClick={() => {
           setOpen(true);
@@ -78,7 +77,7 @@ export function SiteSearch({ groups }: { groups: SearchGroups }) {
       >
         <SearchIcon data-icon="inline-start" />
         Search
-        <KbdGroup className="ml-4">
+        <KbdGroup aria-hidden className="ml-4">
           <Kbd>{apple ? "⌘" : "Ctrl"}</Kbd>
           <Kbd>K</Kbd>
         </KbdGroup>
