@@ -215,7 +215,7 @@ export default async function CaseStudyPage({ params }: Props) {
       {linkedIn && (
         <p className="text-muted-foreground">
           Questions about {name}?{" "}
-          <a href={linkedIn.href} className="text-primary hover:underline">
+          <a href={linkedIn.href} className="text-primary underline underline-offset-4">
             Message me on LinkedIn
           </a>
           .
