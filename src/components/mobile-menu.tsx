@@ -11,13 +11,12 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger
 
 interface Props {
   pathname: string;
-  resumeHref?: string;
   contactHref: string;
   social: readonly { label: string; href: string }[];
 }
 
 /** The phone-sized menu: a sheet with the pages, the theme picker and contact links. */
-export function MobileMenu({ pathname, resumeHref, contactHref, social }: Props) {
+export function MobileMenu({ pathname, contactHref, social }: Props) {
   const [open, setOpen] = useState(false);
   const close = () => {
     setOpen(false);
@@ -55,14 +54,6 @@ export function MobileMenu({ pathname, resumeHref, contactHref, social }: Props)
                 </li>
               );
             })}
-            {resumeHref && (
-              <li>
-                <a href={resumeHref} download className={linkClass}>
-                  Résumé
-                  <ArrowRightIcon className="size-4 text-muted-foreground" aria-hidden />
-                </a>
-              </li>
-            )}
           </ul>
         </nav>
         <div className="mx-5 flex items-center justify-between border-t pt-5">

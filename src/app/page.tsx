@@ -134,11 +134,9 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        {site.resume && (
-          <a href={site.resume.href} download className="text-[15px] font-medium text-primary hover:underline">
-            Full résumé (PDF) <span aria-hidden>→</span>
-          </a>
-        )}
+        <Link href="/resume" className="text-[15px] font-medium text-primary hover:underline">
+          Full résumé <span aria-hidden>→</span>
+        </Link>
       </section>
 
       <section

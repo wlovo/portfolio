@@ -40,7 +40,8 @@
       "SQL",
       "TypeScript"
     ],
-    "featuredTags": ["Go", "Java", "AWS", "DynamoDB", "Passkeys"]
+    "featuredTags": ["Go", "Java", "AWS", "DynamoDB", "Passkeys"],
+    "resumeTags": ["Go", "Java", "TypeScript", "Python", "AWS", "DynamoDB", "Passkeys", "OpenTelemetry"]
   },
   {
     "company": "Amazon Web Services",
@@ -72,7 +73,8 @@
       "System Design",
       "TypeScript"
     ],
-    "featuredTags": ["Java", "Kotlin", "TypeScript", "AWS"]
+    "featuredTags": ["Java", "Kotlin", "TypeScript", "AWS"],
+    "resumeTags": ["Java", "Kotlin", "TypeScript", "Go", "AWS", "System Design"]
   },
   {
     "company": "Generate Impact",
@@ -87,6 +89,7 @@
     ],
     "highlights": ["Built 5+ full-stack web apps and mentored 2 interns."],
     "tags": ["JavaScript", "HTML", "CSS", "Node.js", "React", "MySQL", "Express", "Next.js", "Redux", "Jest"],
-    "featuredTags": ["React", "Node.js", "MySQL"]
+    "featuredTags": ["React", "Node.js", "MySQL"],
+    "resumeTags": ["JavaScript", "React", "Node.js", "MySQL", "Next.js"]
   }
 ]

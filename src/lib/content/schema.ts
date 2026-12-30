@@ -33,6 +33,8 @@ export const experienceSchema = z.object({
   tags: z.array(z.string()),
   /** The few tags the home page shows; the full list stays in `tags`. */
   featuredTags: z.array(z.string()).optional(),
+  /** The tags the résumé page shows, when they differ from `tags`. */
+  resumeTags: z.array(z.string()).optional(),
 });
 
 export const projectSchema = z.object({
@@ -141,3 +143,11 @@ export const homeSchema = z.object({
 });
 
 export type Project = z.infer<typeof projectSchema>;
+
+/** The résumé page's own copy. `{years}` is replaced with the years since site.startDate. */
+export const resumeSchema = z.object({
+  summary: z.string(),
+  location: z.string(),
+  focus: z.string(),
+  skillGroups: z.array(z.object({ name: z.string(), skills: z.array(z.string()).min(1) })).min(1),
+});

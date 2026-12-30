@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { about, archive, education, experience, featuredProjects, home, projects, site, skills } from "@/lib/content";
+import {
+  about,
+  archive,
+  education,
+  experience,
+  featuredProjects,
+  home,
+  projects,
+  resume,
+  site,
+  skills,
+} from "@/lib/content";
 
 describe("content", () => {
   it("loads every content file through its schema", () => {
@@ -11,6 +22,12 @@ describe("content", () => {
     expect(archive.length).toBeGreaterThan(0);
     expect(education.school).toBeTruthy();
     expect(skills.length).toBeGreaterThan(0);
+  });
+
+  it("lists only known skills on the résumé", () => {
+    const known = new Set([...skills, ...experience.flatMap((job) => job.tags)]);
+    for (const skill of resume.skillGroups.flatMap((group) => group.skills)) expect(known).toContain(skill);
+    for (const job of experience) for (const tag of job.resumeTags ?? []) expect(job.tags).toContain(tag);
   });
 
   it("features at most one project on the projects page", () => {

@@ -46,9 +46,9 @@ The Penpot design was finished on 2026-12-29.
 - [x] 2026-12-29 shadcn/ui setup merged (#20)
 - [x] 2026-12-30 Color tokens, Card, Badge, theme default (#22)
 - [x] 2026-12-30 Header and footer (#23)
-- [ ] Home (#24)
-- [ ] Projects page (stacked on #24); case studies to follow
-- [ ] Résumé page
+- [x] 2026-12-30 Home (#24)
+- [x] 2026-12-30 Projects page (#25); case studies to follow
+- [ ] Résumé page (this PR)
 - [ ] Light-theme and accessibility pass
 
 ## Surprises and discoveries
@@ -57,6 +57,7 @@ The Penpot design was finished on 2026-12-29.
 
 ## Decision log
 
+- 2026-12-30: the résumé page lives at `/resume` and the nav links there instead of downloading the PDF. Download PDF shows only once `resume.placeholder` is off; Print uses print styles that leave out the nav, footer and Agent mode panel. Its copy and skill groups are in `src/content/resume.json`, and jobs can list `resumeTags`.
 - 2026-12-30: the projects page filter runs in the browser over a prerendered grid, so it needs no route per filter; without JavaScript every project shows. "What's Next?" (a link to GitHub with no tags) becomes a "More on GitHub" link under the grid.
 - 2026-12-30: the home page's copy lives in `src/content/home.json`; short home versions of experience and projects are optional `period`, `highlights`, `featuredTags`, `summary` and `cover` fields beside the full text, which the résumé and projects pages keep using. `{years}` in that copy is computed from `site.startDate`. The home page drops the full skills list, as in the design; the résumé page will show it. Until a browser agent calls a tool, the agents card shows an example run, labeled as one.
 - 2026-12-30: the home page is labeled "Work" in the header, as in the design. The Résumé link downloads the PDF until the résumé page exists.
