@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "About" };
 
 export default function AboutPage() {
   return (
-    <div className="space-y-10">
+    <div className="mx-auto max-w-3xl space-y-10">
       <section className="space-y-4">
         <h1 className="text-3xl font-semibold tracking-tight">About</h1>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">

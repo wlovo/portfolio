@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- **Update**: The [content guide](guides/edit-content.md) covers `home.json` and the short home-page fields.
 - **Update**: Marked the colors step done in the [redesign plan](plans/redesign-on-v4.md) and noted the header decisions.
 
 ## 2026-12-29

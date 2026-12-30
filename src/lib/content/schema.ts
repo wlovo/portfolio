@@ -25,8 +25,14 @@ export const experienceSchema = z.object({
   title: z.string(),
   location: z.string(),
   date: z.string(),
+  /** Short years for the home page, such as "2024 – now". */
+  period: z.string().optional(),
   accomplishments: z.array(z.string()),
+  /** One-line versions of the main accomplishments, for the home page. */
+  highlights: z.array(z.string()).optional(),
   tags: z.array(z.string()),
+  /** The few tags the home page shows; the full list stays in `tags`. */
+  featuredTags: z.array(z.string()).optional(),
 });
 
 export const projectSchema = z.object({
@@ -36,6 +42,10 @@ export const projectSchema = z.object({
   links: z.array(linkSchema),
   tags: z.array(z.string()),
   image: z.string().optional(),
+  /** A short description for project cards on the home page. */
+  summary: z.string().optional(),
+  /** A terminal-style card cover, used in place of an image. */
+  cover: z.object({ command: z.string(), output: z.string() }).optional(),
 });
 
 export const educationSchema = z.object({
@@ -100,3 +110,30 @@ export const siteSchema = z.object({
     keywords: z.array(z.string()),
   }),
 });
+
+/**
+ * The home page's own copy. `{years}` is replaced with the years since site.startDate, and
+ * `{projects}` with the number of projects.
+ */
+export const homeSchema = z.object({
+  hero: z.object({ headline: z.string(), subcopy: z.string(), focus: z.string() }),
+  stats: z.array(z.object({ value: z.string(), caption: z.string() })).length(4),
+  /** Slugs from projects.json, in the order the home page shows them. */
+  featuredProjects: z.array(z.string()).min(1).max(3),
+  agents: z.object({
+    eyebrow: z.string(),
+    title: z.string(),
+    body: z.string(),
+    /** An example agent run, shown until a real agent calls a tool. */
+    exampleRun: z.array(
+      z.object({
+        title: z.string(),
+        description: z.string(),
+        code: z.boolean().optional(),
+        running: z.boolean().optional(),
+      }),
+    ),
+  }),
+});
+
+export type Project = z.infer<typeof projectSchema>;

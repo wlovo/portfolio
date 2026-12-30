@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader name={site.name} resumeHref={site.resume?.href} contactHref={contactHref} social={about.social} />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">{children}</main>
+        <main className="mx-auto w-full max-w-[1168px] flex-1 px-6 py-10">{children}</main>
         <div className="mx-auto w-full max-w-3xl px-6 pb-10 text-sm text-muted-foreground">
           <WebMcpTools />
         </div>

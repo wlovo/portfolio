@@ -1,5 +1,5 @@
 import { portfolioTools } from "@/lib/agent/tools";
-import { about, archive, education, experience, projects, site, skills } from "@/lib/content";
+import { about, archive, education, experience, home, projects, site, skills } from "@/lib/content";
 
 /** llms.txt: a plain Markdown summary of the site for language models. Prerendered at build. */
 export function GET() {
@@ -7,6 +7,8 @@ export function GET() {
     `# ${site.fullName}`,
     "",
     `> ${site.role} at ${site.company}. ${site.metadata.description}`,
+    "",
+    home.hero.headline,
     "",
     ...about.bio,
     "",

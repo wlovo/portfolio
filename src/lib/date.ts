@@ -4,6 +4,16 @@
  * months, matching the format previously produced via moment.js in the intro.
  */
 export function experienceDuration(start: string, now: Date = new Date()): string {
+  const months = monthsSince(start, now);
+  return `${Math.floor(months / 12)} years and ${months % 12} months`;
+}
+
+/** Whole years since `start`, such as 7 for "2019-06-01" in December 2026. */
+export function experienceYears(start: string, now: Date = new Date()): number {
+  return Math.floor(monthsSince(start, now) / 12);
+}
+
+function monthsSince(start: string, now: Date): number {
   // Parse the components into a *local* date. `new Date("2019-06-01")` would parse
   // as UTC midnight and shift a day (and thus a month) in negative-offset zones;
   // moment parsed ISO dates as local, so we match that to keep the count stable.
@@ -14,7 +24,5 @@ export function experienceDuration(start: string, now: Date = new Date()): strin
   if (now.getDate() < startDate.getDate()) {
     months -= 1;
   }
-  const years = Math.floor(months / 12);
-  const remainingMonths = months % 12;
-  return `${years} years and ${remainingMonths} months`;
+  return months;
 }

@@ -5,6 +5,7 @@ import projectsRaw from "@/content/projects.json";
 import educationRaw from "@/content/education.json";
 import aboutRaw from "@/content/about.json";
 import archiveRaw from "@/content/archive.json";
+import homeRaw from "@/content/home.json";
 
 import {
   siteSchema,
@@ -14,6 +15,7 @@ import {
   educationSchema,
   aboutSchema,
   archiveItemSchema,
+  homeSchema,
 } from "./schema";
 
 /**
@@ -30,3 +32,9 @@ export const projects = projectSchema.array().parse(projectsRaw);
 export const education = educationSchema.parse(educationRaw);
 export const about = aboutSchema.parse(aboutRaw);
 export const archive = archiveItemSchema.array().parse(archiveRaw);
+export const home = homeSchema.parse(homeRaw);
+
+/** The projects home.json features, in its order. content.test.ts checks every slug exists. */
+export const featuredProjects = home.featuredProjects.flatMap((slug) =>
+  projects.filter((project) => project.slug === slug),
+);
