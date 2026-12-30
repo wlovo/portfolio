@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { MobileMenu } from "@/components/mobile-menu";
 import { isCurrent, siteNav } from "@/components/site-nav";
+import { SiteSearch, type SearchGroups } from "@/components/site-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -17,10 +18,11 @@ import {
 interface Props {
   name: string;
   contactHref: string;
+  search: SearchGroups;
   social: readonly { label: string; href: string }[];
 }
 
-export function SiteHeader({ name, contactHref, social }: Props) {
+export function SiteHeader({ name, contactHref, social, search }: Props) {
   const pathname = usePathname();
 
   return (
@@ -52,6 +54,7 @@ export function SiteHeader({ name, contactHref, social }: Props) {
               })}
             </NavigationMenuList>
           </NavigationMenu>
+          <SiteSearch groups={search} />
           <ThemeToggle />
           <a
             href={contactHref}

@@ -7,7 +7,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WebMcpTools } from "@/components/webmcp-tools";
 import { themeScript } from "@/components/theme";
-import { about, site } from "@/lib/content";
+import { siteNav } from "@/components/site-nav";
+import { about, archive, experience, projects, site } from "@/lib/content";
 
 import "./globals.css";
 
@@ -29,6 +30,19 @@ const personJsonLd = {
   sameAs: about.social.map((link) => link.href),
 };
 
+const search = {
+  pages: siteNav.map((item) => ({ label: item.label === "Work" ? "Home" : item.label, href: item.href })),
+  projects: projects
+    .filter((project) => project.category)
+    .map((project) => ({ label: project.name, href: `/projects#${project.slug}`, keywords: project.tags })),
+  experience: experience.map((job) => ({
+    label: `${job.title}, ${job.company}`,
+    href: "/resume",
+    keywords: job.tags,
+  })),
+  earlier: archive.map((item) => ({ label: item.name, href: item.href, keywords: item.tags })),
+};
+
 const contactHref = about.social.find((link) => link.label === "LinkedIn")?.href ?? "/about";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <SiteHeader name={site.name} contactHref={contactHref} social={about.social} />
+        <SiteHeader name={site.name} contactHref={contactHref} social={about.social} search={search} />
         <main className="mx-auto w-full max-w-[1168px] flex-1 px-6 py-10 print:max-w-none print:p-0">{children}</main>
         <div className="mx-auto w-full max-w-3xl px-6 pb-10 text-sm text-muted-foreground print:hidden">
           <WebMcpTools />
