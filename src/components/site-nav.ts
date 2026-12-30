@@ -1,6 +1,9 @@
-/** The site's main pages, in the order the header and the mobile menu list them. */
+/**
+ * The site's main pages, in the order the header and the mobile menu list them. The home page
+ * is labeled "Work" in the redesign; the wordmark also links to it.
+ */
 export const siteNav = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Work" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
 ] as const;

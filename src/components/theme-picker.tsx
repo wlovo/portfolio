@@ -1,20 +1,24 @@
 "use client";
 
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "lucide-react";
 import { useState } from "react";
 
 import { getTheme, setTheme, type Theme } from "@/components/theme";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const options = [
-  { value: "light", label: "Light", Icon: SunIcon },
   { value: "dark", label: "Dark", Icon: MoonIcon },
-  { value: "system", label: "System", Icon: MonitorIcon },
-] as const satisfies readonly { value: Theme; label: string; Icon: unknown }[];
+  { value: "light", label: "Light", Icon: SunIcon },
+] as const;
 
-/** Light, dark or system theme as a toggle group. Renders only on the client, inside the menu sheet. */
+/**
+ * Dark or light as a toggle group. Until the visitor picks one, it shows the theme their system
+ * setting gives. Renders only on the client, inside the menu sheet.
+ */
 export function ThemePicker() {
-  const [theme, setThemeState] = useState<Theme>(getTheme);
+  const [theme, setThemeState] = useState<Theme>(() =>
+    getTheme() === "system" ? (document.documentElement.classList.contains("dark") ? "dark" : "light") : getTheme(),
+  );
 
   return (
     <ToggleGroup

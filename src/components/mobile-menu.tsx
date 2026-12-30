@@ -24,7 +24,7 @@ export function MobileMenu({ pathname, resumeHref, contactHref, social }: Props)
   };
 
   const linkClass =
-    "flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 aria-[current=page]:text-primary";
+    "flex items-center justify-between rounded-lg px-3 py-4 text-xl font-semibold hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 aria-[current=page]:text-primary";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -32,8 +32,10 @@ export function MobileMenu({ pathname, resumeHref, contactHref, social }: Props)
         <MenuIcon />
       </SheetTrigger>
       <SheetContent side="right" className="w-[300px]">
-        <SheetHeader className="p-4">
-          <SheetTitle>Menu</SheetTitle>
+        <SheetHeader className="p-5">
+          <SheetTitle className="text-[13px] font-medium tracking-wide text-muted-foreground uppercase">
+            Menu
+          </SheetTitle>
         </SheetHeader>
         <nav aria-label="Main" className="px-2">
           <ul className="flex flex-col">
@@ -63,8 +65,8 @@ export function MobileMenu({ pathname, resumeHref, contactHref, social }: Props)
             )}
           </ul>
         </nav>
-        <div className="flex flex-col gap-2 px-4">
-          <p className="text-sm text-muted-foreground">Theme</p>
+        <div className="mx-5 flex items-center justify-between border-t pt-5">
+          <p className="text-muted-foreground">Theme</p>
           <ThemePicker />
         </div>
         <SheetFooter className="mt-auto gap-3 p-4">

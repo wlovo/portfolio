@@ -1,5 +1,9 @@
 # Knowledge base update log
 
+## 2026-12-30
+
+- **Update**: Marked the colors step done in the [redesign plan](plans/redesign-on-v4.md) and noted the header decisions.
+
 ## 2026-12-29
 
 - **Creation**: Added the [plan to bring the Penpot redesign to v4](plans/redesign-on-v4.md) and noted in the [version branches decision](decisions/0002-version-branches-in-one-repository.md) that the redesign lands on v4.
