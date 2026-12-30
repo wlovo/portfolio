@@ -40,6 +40,13 @@ const eslintConfig = defineConfig([
     rules: { "@typescript-eslint/no-unsafe-assignment": "off" },
   },
   {
+    // shadcn/ui components are vendored from the registry (docs/decisions/0009-shadcn-ui-on-base-ui.md).
+    // Keep them close to upstream so `shadcn add --diff` stays readable: upstream uses `||` on
+    // purpose where an empty string should fall back too.
+    files: ["src/components/ui/**"],
+    rules: { "@typescript-eslint/prefer-nullish-coalescing": "off" },
+  },
+  {
     files: ["**/*.{ts,tsx}"],
     ignores: ["src/lib/content/index.ts"],
     rules: { "no-restricted-imports": ["error", { patterns: [contentImports] }] },

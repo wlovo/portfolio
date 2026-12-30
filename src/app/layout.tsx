@@ -2,10 +2,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 
-import { ResumeLink } from "@/components/resume-link";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
 import { WebMcpTools } from "@/components/webmcp-tools";
 import { themeScript } from "@/components/theme";
 import { about, site } from "@/lib/content";
@@ -30,11 +28,7 @@ const personJsonLd = {
   sameAs: about.social.map((link) => link.href),
 };
 
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-] as const;
+const linkedIn = about.social.find((link) => link.label === "LinkedIn");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -48,20 +42,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body className="mx-auto flex min-h-full max-w-3xl flex-col gap-10 px-6 py-8 font-sans">
-        <header className="flex items-center justify-between">
-          <Link href="/" className="font-semibold tracking-tight">
-            {site.name}
-          </Link>
-          <nav className="flex items-center gap-5 text-sm">
-            {nav.map((item) => (
-              <Link key={item.href} href={item.href} className="text-muted-foreground hover:text-foreground">
-                {item.label}
-              </Link>
-            ))}
-            <ResumeLink className="text-muted-foreground hover:text-foreground" />
-            <ThemeToggle />
-          </nav>
-        </header>
+        <SiteHeader
+          name={site.name}
+          resumeHref={site.resume?.href}
+          contactHref={linkedIn?.href ?? about.social[0]?.href ?? "/about"}
+          social={about.social}
+        />
         <main className="flex-1">{children}</main>
         <footer className="space-y-4 text-sm text-muted-foreground">
           <WebMcpTools />
