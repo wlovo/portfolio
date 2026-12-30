@@ -4,7 +4,7 @@ import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { about, education, experience, resume } from "@/lib/content";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
 
 const current = experience[0];
 const facts = [

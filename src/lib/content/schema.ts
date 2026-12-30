@@ -108,6 +108,8 @@ export const archiveItemSchema = z.object({
 
 export const siteSchema = z.object({
   name: z.string(),
+  /** The production origin, such as "https://wlovo.vercel.app". Canonical links, Open Graph and the sitemap use it. */
+  url: z.url({ protocol: /^https$/ }).refine((url) => !url.endsWith("/"), "Leave off the trailing slash"),
   fullName: z.string(),
   role: z.string(),
   company: z.string(),
