@@ -29,7 +29,7 @@ William Lovo's personal portfolio: Next.js App Router on Vercel's Hobby plan, bu
 - **Browser-only WebMCP tools** (navigation, theme) stay in `src/components/webmcp-tools.tsx`, because they need the router or the DOM.
 - **`src/app/llms.txt/route.ts`** summarizes the content for language models. Update it when you add a content type.
 - **UI components** come from shadcn/ui on Base UI and live in `src/components/ui/` (see `docs/decisions/0009-shadcn-ui-on-base-ui.md`). Before writing or changing one, read https://ui.shadcn.com/llms.txt and run `npx shadcn docs <component>`. Add components with `npx shadcn add`, preview with `--dry-run`, and compare with upstream with `--diff` before merging. Use the semantic color classes from `src/app/globals.css` (`bg-card`, `text-muted-foreground`, `text-primary`), not raw palette colors. The shadcn skill in `.claude/skills/shadcn/` and the MCP server in `.mcp.json` give more context; `docs/guides/shadcn-agent-tooling.md` covers other editors.
-- **Origin trial:** `src/lib/agent/origin-trial.ts` turns `WEBMCP_ORIGIN_TRIAL_TOKEN` into `Origin-Trial` response headers in `next.config.ts`. The token lives in Vercel environment variables, never in the repository.
+- **Origin trial:** `src/lib/agent/origin-trial.ts` turns `WEBMCP_ORIGIN_TRIAL_TOKEN` into `Origin-Trial` response headers in `next.config.ts`. The token lives in Vercel environment variables, never in the repository. WebMCP is optional: feature-detect it and never make a page depend on it (`docs/decisions/0010-webmcp-is-optional.md`).
 
 ## Knowledge base
 

@@ -4,7 +4,7 @@ title: Launch v4 on wlovo.vercel.app
 description: What's left before the v4 site replaces the 3.0 site at wlovo.vercel.app.
 tags: [launch, vercel, v4]
 status: draft
-generated: { by: "agent:claude-code", at: "2026-12-30T16:30:00Z" }
+generated: { by: "agent:claude-code", at: "2026-12-31T01:00:00Z" }
 ---
 
 # Launch v4 on wlovo.vercel.app
@@ -43,7 +43,7 @@ The WebMCP origin trial token is tied to one exact origin. A token registered fo
 ## Progress
 
 - [ ] Real résumé
-- [ ] Origin trial token
+- [ ] Origin trial token (registered for `https://wlovo.vercel.app` on 2026-12-30; the owner sets it in Vercel)
 - [x] Alias moved (2026-12-30, by the owner in the Vercel dashboard)
 - [ ] 3.0 retired
 
