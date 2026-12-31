@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { z } from "zod";
 
 import { portfolioTools } from "@/lib/agent/tools";
-import { getModelContext, toolCallLog, type WebMcpTool } from "@/lib/agent/webmcp";
+import { getModelContext, registerTools, toolCallLog, type WebMcpTool } from "@/lib/agent/webmcp";
 import { setTheme, type Theme } from "@/components/theme";
 
 const pages = { home: "/", projects: "/projects", about: "/about", resume: "/resume" } as const;
@@ -93,11 +93,7 @@ export function WebMcpTools() {
       },
     ];
 
-    for (const tool of [...contentTools, ...pageTools]) {
-      Promise.resolve(modelContext.registerTool(tool, { signal: controller.signal })).catch((error: unknown) => {
-        console.warn(`WebMCP: could not register ${tool.name}`, error);
-      });
-    }
+    registerTools(modelContext, [...contentTools, ...pageTools], controller.signal);
     return () => {
       controller.abort();
     };

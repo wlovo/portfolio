@@ -32,6 +32,27 @@ export function getModelContext(): ModelContext | null {
   return fromDocument && typeof fromDocument.registerTool === "function" ? fromDocument : null;
 }
 
+/**
+ * Registers each tool and never throws. WebMCP is an origin trial whose API
+ * can change or go away, so a tool that fails to register, by a thrown error
+ * or a rejected promise, is logged and skipped and the page carries on.
+ * Aborting `signal` unregisters every tool.
+ */
+export function registerTools(modelContext: ModelContext, tools: WebMcpTool[], signal: AbortSignal): void {
+  const warn = (tool: WebMcpTool, error: unknown) => {
+    console.warn(`WebMCP: could not register ${tool.name}`, error);
+  };
+  for (const tool of tools) {
+    try {
+      Promise.resolve(modelContext.registerTool(tool, { signal })).catch((error: unknown) => {
+        warn(tool, error);
+      });
+    } catch (error) {
+      warn(tool, error);
+    }
+  }
+}
+
 /** A tiny observable log of tool calls, so the Agent panel can show them live. */
 export interface ToolCall {
   id: number;

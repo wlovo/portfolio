@@ -1,5 +1,9 @@
 # Knowledge base update log
 
+## 2026-12-31
+
+- **Creation**: Added the [WebMCP decision](decisions/0010-webmcp-is-optional.md) and the [agent and built-in AI features plan](plans/browser-ai-features.md).
+
 ## 2026-12-30
 
 - **Update**: The [release automation decision](decisions/0008-releases-from-conventional-commits.md) notes that Prettier skips the generated changelog and that the `4.0.0` pin is gone.

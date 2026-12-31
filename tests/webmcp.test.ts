@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { getModelContext, toolCallLog } from "@/lib/agent/webmcp";
+import { getModelContext, registerTools, toolCallLog, type ModelContext, type WebMcpTool } from "@/lib/agent/webmcp";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -20,6 +20,38 @@ describe("getModelContext", () => {
     const modelContext = { registerTool: vi.fn() };
     vi.stubGlobal("document", { modelContext });
     expect(getModelContext()).toBe(modelContext);
+  });
+});
+
+describe("registerTools", () => {
+  const tool = (name: string): WebMcpTool => ({ name, description: name, execute: () => null });
+
+  it("registers every tool with the abort signal", () => {
+    const registerTool = vi.fn<ModelContext["registerTool"]>();
+    const { signal } = new AbortController();
+    registerTools({ registerTool }, [tool("a"), tool("b")], signal);
+    expect(registerTool).toHaveBeenCalledTimes(2);
+    expect(registerTool.mock.calls.map(([registered]) => registered.name)).toEqual(["a", "b"]);
+    expect(registerTool.mock.calls[1]?.[1]).toEqual({ signal });
+  });
+
+  it("skips a tool that throws or rejects and keeps registering the rest", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const registerTool = vi
+      .fn<ModelContext["registerTool"]>()
+      .mockImplementationOnce(() => {
+        throw new Error("changed API");
+      })
+      .mockImplementationOnce(() => Promise.reject(new Error("rejected")))
+      .mockImplementationOnce(() => undefined);
+    expect(() => {
+      registerTools({ registerTool }, [tool("a"), tool("b"), tool("c")], new AbortController().signal);
+    }).not.toThrow();
+    await vi.waitFor(() => {
+      expect(warn).toHaveBeenCalledTimes(2);
+    });
+    expect(registerTool).toHaveBeenCalledTimes(3);
+    warn.mockRestore();
   });
 });
 
